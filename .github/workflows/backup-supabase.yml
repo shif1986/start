@@ -77,7 +77,7 @@ jobs:
             "$RUNNER_TEMP/start-backup.tar.gz"
           test -s "$RUNNER_TEMP/start-backup.tar.gz.age"
       - name: Conserver uniquement l’archive chiffrée
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: start-supabase-backup-${{ github.run_id }}
           path: ${{ runner.temp }}/start-backup.tar.gz.age
