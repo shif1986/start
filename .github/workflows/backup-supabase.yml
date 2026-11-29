@@ -27,7 +27,7 @@ jobs:
       AWS_DEFAULT_REGION: ${{ secrets.SUPABASE_S3_REGION }}
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: 2.113.0
       - name: Vérifier la configuration
