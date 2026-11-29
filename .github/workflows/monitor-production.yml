@@ -33,7 +33,7 @@ jobs:
         run: node scripts/smoke-deployment.mjs "$START_SITE_URL"
       - name: Ouvrir ou actualiser l’alerte
         if: steps.smoke.outcome == 'failure'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Monitoring] Site de production indisponible';
@@ -69,7 +69,7 @@ jobs:
             }
       - name: Clore l’alerte après rétablissement
         if: steps.smoke.outcome == 'success'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Monitoring] Site de production indisponible';
@@ -115,7 +115,7 @@ jobs:
         run: bash scripts/check-operational-health.sh
       - name: Ouvrir ou actualiser l’alerte Supabase
         if: steps.database_health.outcome == 'failure'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Monitoring] Alerte opérationnelle Supabase';
@@ -150,7 +150,7 @@ jobs:
             }
       - name: Clore l’alerte Supabase après rétablissement
         if: steps.database_health.outcome == 'success'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Monitoring] Alerte opérationnelle Supabase';
