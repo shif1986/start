@@ -85,7 +85,7 @@ jobs:
           retention-days: 14
       - name: Clore l’alerte après une sauvegarde réussie
         if: success()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Sauvegarde] Échec de la sauvegarde Supabase';
@@ -111,7 +111,7 @@ jobs:
             }
       - name: Ouvrir ou actualiser l’alerte de sauvegarde
         if: failure()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const title = '[Sauvegarde] Échec de la sauvegarde Supabase';
