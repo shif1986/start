@@ -3,7 +3,6 @@
 .env.local
 .env.*.local
 node_modules/
-.vercel/
 backend/.temp/
 backend/supabase/.temp/
 backend/supabase/.branches/
