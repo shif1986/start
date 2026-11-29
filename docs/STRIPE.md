@@ -8,7 +8,7 @@ Le projet Supabase de production utilise uniquement les objets Stripe réels. Un
 
 | Élément | Staging | Production |
 | --- | --- | --- |
-| Frontend | URL Netlify de staging | `https://startreseauchretien.com` |
+| Frontend | URL Vercel de staging/production | `https://startreseauchretien.com` |
 | Supabase | projet staging | projet production |
 | Stripe | sandbox, clés `sk_test_` | mode réel, clé `sk_live_` |
 | Origines locales | `ALLOW_LOCAL_ORIGINS=true` | `ALLOW_LOCAL_ORIGINS=false` |
@@ -35,14 +35,14 @@ En production, définir exactement :
 
 En staging, employer les URL de staging, `ALLOW_LOCAL_ORIGINS=true` et uniquement des clés et objets Stripe de test. Une page locale ne doit jamais appeler le projet Supabase de production pour effectuer un paiement.
 
-Les dons utilisent des `price_data` validées côté fonction : aucun identifiant de prix supplémentaire n’est nécessaire. Les coordonnées bancaires de virement se configurent exclusivement dans le Dashboard Stripe et ne doivent jamais être copiées dans Supabase, Netlify ou Git.
+Les dons utilisent des `price_data` validées côté fonction : aucun identifiant de prix supplémentaire n’est nécessaire. Les coordonnées bancaires de virement se configurent exclusivement dans le Dashboard Stripe et ne doivent jamais être copiées dans Supabase, Vercel ou Git.
 
 ## Passage en production
 
 1. Terminer la vérification du compte Stripe et ajouter le compte bancaire EUR dans **Paramètres → Entreprise → Comptes bancaires et devises**.
 2. Créer les prix, le portail et le webhook en mode réel, séparément de leurs versions de test.
 3. Configurer les secrets du projet Supabase de production et déployer les cinq fonctions.
-4. Vérifier le domaine HTTPS, les URL Auth/OAuth et les variables Netlify avant d’autoriser Checkout.
+4. Vérifier le domaine HTTPS, les URL Auth/OAuth et les variables Vercel avant d’autoriser Checkout.
 5. Ne pas simuler une recette avec une vraie carte : le premier débit réel doit correspondre à une véritable souscription ou un véritable don.
 
 La mention « TVA non applicable » repose sur le régime fiscal déclaré par START. Elle doit être confirmée avec la personne chargée de la comptabilité avant l’ouverture des paiements réels.

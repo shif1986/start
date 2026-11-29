@@ -9,7 +9,7 @@ Cette fiche prépare la validation par un professionnel du droit. Elle ne rempla
 - identité, forme, RNA, siège, directeur de publication et hébergeur affichés ;
 - adresse directe `contact@startreseauchretien.com` ajoutée aux pages juridiques ;
 - finalités, bases juridiques, caractère obligatoire, destinataires, transferts, durées et droits RGPD détaillés ;
-- prestataires techniques réels mentionnés : Netlify, Supabase, Infomaniak, Stripe, Google et OpenStreetMap ;
+- prestataires techniques réels mentionnés : Vercel, Supabase, Infomaniak, Stripe, Google et OpenStreetMap ;
 - absence actuelle de publicité et de mesure d’audience déclarée dans la politique des traceurs ;
 - acceptation explicite des CGU et lecture de la politique de confidentialité avant la création d’un compte ;
 - acceptation explicite des conditions, du renouvellement et de la résiliation avant le Checkout d’abonnement ;
@@ -24,7 +24,7 @@ Cette fiche prépare la validation par un professionnel du droit. Elle ne rempla
 Ces points ne peuvent pas être inventés dans le code :
 
 1. **Téléphone légal de START** : confirmer le numéro que l’association souhaite rendre public dans les mentions légales.
-2. **Téléphone de l’hébergeur** : Netlify ne publie pas de numéro dans ses coordonnées contractuelles consultées. Confirmer avec Netlify la coordonnée à afficher ou faire valider la présentation actuelle par le juriste.
+2. **Téléphone de l’hébergeur** : Vercel ne publie pas de numéro dans ses coordonnées contractuelles consultées. Confirmer avec Vercel la coordonnée à afficher ou faire valider la présentation actuelle par le juriste.
 3. **Fiscalité** : faire confirmer par le comptable la mention exacte de TVA sur les factures. Ne délivrer aucun reçu fiscal de don avant confirmation formelle de l’éligibilité de l’association.
 4. **Médiation** : l’abonnement est réservé aux professionnels. Si une offre est ultérieurement ouverte aux consommateurs, désigner un médiateur de la consommation avant son lancement et afficher ses coordonnées.
 5. **Durées opérationnelles** : vérifier que les procédures de suppression et d’archivage appliquent réellement les durées annoncées dans la politique de confidentialité.

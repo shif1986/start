@@ -11,25 +11,28 @@
 
 Le frontend est une application Vite statique. L’hébergeur doit rediriger les routes applicatives vers `index.html` afin que React Router traite les URLs comme `/annonce/...` et `/admin`. Il doit aussi permettre une vraie réponse HTTP 404 pour les URLs inexistantes ; la page 404 React seule ne change pas le statut du fallback SPA.
 
-## Configuration Netlify
+## Configuration Vercel
 
-Le fichier `netlify.toml` à la racine configure automatiquement :
+Le fichier `vercel.json` à la racine configure automatiquement :
 
-- `frontend` comme dossier de base ;
-- `npm run build` comme commande de construction ;
+- `npm ci --prefix frontend` comme installation ;
+- `npm --prefix frontend run build` comme commande de construction ;
 - `frontend/dist` comme dossier publié ;
-- Node.js 24, comme la CI ;
-- les redirections des routes React connues vers `index.html` et une vraie page HTTP 404 pour les autres chemins ;
-- le cache immuable des ressources Vite versionnées et la revalidation de `index.html`, `robots.txt` et `sitemap.xml` ;
-- les en-têtes HTTP de protection compatibles avec Supabase et Stripe.
+- le framework Vite ;
+- le fallback des routes React vers `index.html`.
 
-Dans Netlify, sélectionner `main` comme branche de production. Les déploiements de `develop` doivent rester désactivés ou être réservés au site de staging. Regrouper les changements dans un seul push validé évite de consommer inutilement les déploiements Netlify.
+Dans Vercel, sélectionner `main` comme branche de production et utiliser le
+dossier racine du dépôt. Les déploiements de `develop` peuvent rester réservés
+aux previews. Regrouper les changements dans un seul push validé évite de
+déclencher plusieurs builds inutiles.
 
-Déclarer `startreseauchretien.com` comme domaine principal et `www.startreseauchretien.com` comme alias. Attendre que Netlify confirme le certificat TLS avant d’activer les paiements réels. La redirection `www` vers le domaine principal est définie dans `netlify.toml`.
+Déclarer `startreseauchretien.com` comme domaine principal et
+`www.startreseauchretien.com` comme alias dans Vercel. Vérifier le certificat
+TLS et la configuration DNS avant d'activer les paiements réels.
 
-Les routes React connues sont déclarées dans `netlify.toml`. Le dernier fallback sert `frontend/public/404.html` avec un statut HTTP 404. Toute nouvelle route applicative doit donc être ajoutée à la fois dans React et dans `netlify.toml`. Les slugs dynamiques inexistants restent une limite d’une SPA statique : leur statut dépendrait d’un pré-rendu ou d’un rendu serveur connecté aux données.
-
-La commande `npm run check:netlify` contrôle cette correspondance et s’exécute également dans la CI.
+Les routes React sont réécrites par `vercel.json`. Les slugs dynamiques
+inexistants restent une limite d’une SPA statique : leur statut dépendrait d’un
+pré-rendu ou d’un rendu serveur connecté aux données.
 
 ## Variables frontend
 
@@ -41,7 +44,7 @@ Configurer dans chaque environnement d’hébergement :
 - `VITE_PUBLIC_SITE_URL`, uniquement pour le domaine HTTPS définitif (canoniques et sitemap) ;
 - les éventuels endpoints publics documentés dans `frontend/.env.example`.
 
-Ces variables doivent être ajoutées dans **Netlify → Site configuration → Environment variables**. Elles ne doivent pas être écrites dans `netlify.toml` ni commitées.
+Ces variables doivent être ajoutées dans **Vercel → Project Settings → Environment Variables** pour les environnements Preview et Production. Elles ne doivent pas être écrites dans `vercel.json` ni commitées.
 
 Une variable préfixée par `VITE_` est intégrée au JavaScript public. Ne jamais y placer de clé `service_role`, secret Stripe, mot de passe de base ou jeton d’accès.
 
