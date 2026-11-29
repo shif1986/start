@@ -98,6 +98,7 @@ export function mapDetailListing(row: DetailListingRow, signedImages: string[]):
       phone: row.seller_phone,
       email: row.seller_email,
       postalAddress: row.seller_postal_address,
+      websiteUrl: row.seller_website_url,
     },
     isFavorite: row.is_favorite,
   };

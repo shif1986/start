@@ -15,7 +15,7 @@ import { profileKeys } from "../features/profiles/model/profile-keys";
 import { queryClient } from "../lib/query-client";
 
 type AccountType = "customer" | "professional";
-const emptyValues: ProfileFormValues = { username: "", displayName: "", companyName: "", avatarUrl: "", bio: "", city: "", phone: "", publicEmail: "", postalAddress: "" };
+const emptyValues: ProfileFormValues = { username: "", displayName: "", companyName: "", avatarUrl: "", bio: "", city: "", phone: "", publicEmail: "", postalAddress: "", websiteUrl: "" };
 
 export default function AccountSettingsPage({ accountType }: { accountType: AccountType }) {
   const { user } = useAuth();
@@ -36,7 +36,7 @@ export default function AccountSettingsPage({ accountType }: { accountType: Acco
     let cancelled = false;
     void getCurrentProfileContacts(user.id).then((contacts) => {
       if (cancelled) return;
-      form.reset({ username: profileQuery.data!.username, displayName: profileQuery.data!.displayName, companyName: profileQuery.data!.companyName ?? "", avatarUrl: profileQuery.data!.avatarUrl ?? "", bio: profileQuery.data!.bio ?? "", city: profileQuery.data!.city ?? "", phone: contacts.phone, publicEmail: contacts.publicEmail, postalAddress: contacts.postalAddress });
+      form.reset({ username: profileQuery.data!.username, displayName: profileQuery.data!.displayName, companyName: profileQuery.data!.companyName ?? "", avatarUrl: profileQuery.data!.avatarUrl ?? "", bio: profileQuery.data!.bio ?? "", city: profileQuery.data!.city ?? "", phone: contacts.phone, publicEmail: contacts.publicEmail, postalAddress: contacts.postalAddress, websiteUrl: contacts.websiteUrl });
     }).catch(() => { if (!cancelled) setProfileMessage("Impossible de charger toutes vos coordonnées."); });
     return () => { cancelled = true; };
   }, [form, profileQuery.data, user?.id]);
@@ -82,7 +82,7 @@ export default function AccountSettingsPage({ accountType }: { accountType: Acco
   const inputClass = "min-h-11 rounded-xl border border-start-cream/15 bg-[#0b0d10] px-4 py-3 text-start-cream outline-none focus:border-start-gold";
   const fields: { name: keyof ProfileFormValues; label: string; type?: string; wide?: boolean }[] = [
     { name: "displayName", label: "Nom et prénom" }, { name: "username", label: "Nom de profil" }, { name: "avatarUrl", label: "Adresse HTTPS de la photo", type: "url", wide: true }, { name: "city", label: "Ville" },
-    ...(isProfessional ? [{ name: "companyName" as const, label: "Nom de l’entreprise" }, { name: "phone" as const, label: "Téléphone professionnel", type: "tel" }, { name: "publicEmail" as const, label: "E-mail professionnel public", type: "email" }, { name: "postalAddress" as const, label: "Adresse postale", wide: true }] : []),
+    ...(isProfessional ? [{ name: "companyName" as const, label: "Nom de l’entreprise" }, { name: "phone" as const, label: "Téléphone professionnel", type: "tel" }, { name: "publicEmail" as const, label: "E-mail professionnel public", type: "email" }, { name: "postalAddress" as const, label: "Adresse postale", wide: true }, { name: "websiteUrl" as const, label: "Site internet", type: "url", wide: true }] : []),
   ];
   const otherLabel = isProfessional ? "particulier" : "professionnel";
   const otherPath = isProfessional ? "/espace/particulier" : "/espace/professionnel";

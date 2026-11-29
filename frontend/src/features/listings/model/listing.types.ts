@@ -26,6 +26,7 @@ export type Listing = {
     phone: string | null;
     email: string | null;
     postalAddress?: string | null;
+    websiteUrl?: string | null;
   };
   featured?: boolean;
   isFavorite?: boolean;

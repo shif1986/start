@@ -12,6 +12,7 @@ import { useCurrentProfile } from "../features/profiles/hooks/use-current-profil
 import { recordProfessionalContact, type ContactChannel } from "../features/contacts/api/contact-clicks";
 import { recordDemoContact } from "../features/contacts/model/demo-contact-clicks";
 import { professionalContactCountKey } from "../features/contacts/hooks/use-professional-contact-count";
+import { websiteUrlFromProfessionalEmail } from "../features/profiles/model/professional-website";
 import { queryClient } from "../lib/query-client";
 import ListingGallery from "../components/ListingGallery";
 import type { Json } from "../lib/supabase/database.types";
@@ -35,6 +36,13 @@ function formatDetailValue(value: Json, options: { label: string; value: string 
   return "Non renseigné";
 }
 
+function completeProfessionalAddress(address: string, city: string, department: string) {
+  return [address, city, department].filter((part, index, parts) => {
+    if (!part) return false;
+    return index === 0 || !parts.slice(0, index).some((previous) => previous.toLocaleLowerCase().includes(part.toLocaleLowerCase()));
+  }).join(", ");
+}
+
 export default function ListingDetailPage() {
   const { slug } = useParams();
   const { session } = useAuth();
@@ -50,7 +58,12 @@ export default function ListingDetailPage() {
     && listing?.ownerId !== session?.user.id;
   const hasDemoContactAccess = dataSource === "supabase" && !isSupabaseListing && isAuthenticated;
   const hasContactAccess = (isSupabaseListing || hasDemoContactAccess)
-    && Boolean(listing?.professional?.phone || listing?.professional?.email);
+    && Boolean(listing?.professional?.phone || listing?.professional?.email || listing?.professional?.postalAddress || listing?.professional?.websiteUrl);
+  const canContactDirectly = Boolean(listing?.professional?.phone || listing?.professional?.email);
+  const professionalAddress = listing?.professional?.postalAddress && listing.city
+    ? completeProfessionalAddress(listing.professional.postalAddress, listing.city, listing.department)
+    : listing?.professional?.postalAddress;
+  const professionalWebsite = listing?.professional?.websiteUrl ?? websiteUrlFromProfessionalEmail(listing?.professional?.email);
 
   function handleContactClick(channel: ContactChannel) {
     if (!session?.user.id || !listing?.professional) return;
@@ -96,7 +109,7 @@ export default function ListingDetailPage() {
         <div className="border-b border-start-cream/10 pb-7">
           <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[.24em] text-network-blue uppercase"><span className="size-1.5 rounded-full bg-network-blue" aria-hidden="true" />{listing.category}</span>
           <h1 className="my-3 max-w-5xl font-serif text-[clamp(1.65rem,3vw,2.8rem)] leading-[1.12] tracking-[-.025em]">{listing.title}</h1>
-          <p className="text-start-cream/60">
+          <p className="max-w-full break-words text-start-cream/60">
             {listing.city} • {listing.department}
           </p>
         </div>
@@ -110,11 +123,11 @@ export default function ListingDetailPage() {
             <div className="my-7 grid grid-cols-3 gap-3 max-sm:grid-cols-1">
               <div>
                 <span className="block text-xs font-bold tracking-wider text-network-blue uppercase">Localisation</span>
-                <strong>{listing.city}</strong>
+                <strong className="break-words">{listing.city}</strong>
               </div>
               <div>
                 <span className="block text-xs font-bold tracking-wider text-start-gold uppercase">Département</span>
-                <strong>{listing.department}</strong>
+                <strong className="break-words">{listing.department}</strong>
               </div>
               <div>
                 <span className="block text-xs font-bold tracking-wider text-network-yellow uppercase">Prix</span>
@@ -133,24 +146,24 @@ export default function ListingDetailPage() {
             <ListingReviews listing={listing} canReview={canReview} isAuthenticated={isAuthenticated} isPersistedListing={dataSource !== "supabase" || isSupabaseListing} userId={session?.user.id} />
           </div>
 
-          <aside className="relative isolate h-fit overflow-hidden rounded-2xl border border-start-gold/30 bg-[radial-gradient(circle_at_top,rgba(199,164,93,.11),transparent_42%),#0b0d10] p-6 shadow-[0_20px_60px_rgba(0,0,0,.24)]">
+          <aside className="relative isolate h-fit overflow-hidden rounded-2xl border border-start-gold/30 bg-[radial-gradient(circle_at_top,rgba(199,164,93,.11),transparent_42%),#0b0d10] p-7 shadow-[0_20px_60px_rgba(0,0,0,.24)] max-sm:p-5">
             <BrandPattern variant="nodes" className="-right-24 -bottom-36 -z-10 h-[380px] w-[280px] text-start-cream/[.055] opacity-50 max-sm:opacity-30" />
             <span className="text-xs font-bold tracking-[.18em] text-network-yellow uppercase">{isAuthenticated ? "Profil professionnel" : "Informations privées"}</span>
             {isAuthenticated && <>
-              <h3 className="mt-3">{listing.professional?.username ? <Link className="hover:text-start-gold" to={`/professionnel/${listing.professional.username}`}>{listing.professional.companyName ?? listing.professional.name}</Link> : listing.professional?.companyName ?? listing.professional?.name ?? "Professionnel"}</h3>
-              {listing.professional?.companyName && <p className="mt-1 font-semibold text-start-cream/75">{listing.professional.name}</p>}
-              <p className="text-start-cream/65">{listing.professional?.role ?? "Membre du réseau"}</p>
+              <h3 className="mt-3 text-2xl font-semibold leading-tight">{listing.professional?.username ? <Link className="break-words hover:text-start-gold" to={`/professionnel/${listing.professional.username}`}>{listing.professional.companyName ?? listing.professional.name}</Link> : listing.professional?.companyName ?? listing.professional?.name ?? "Professionnel"}</h3>
+              {listing.professional?.companyName && <p className="mt-2 text-base font-semibold text-start-cream/75">{listing.professional.name}</p>}
             </>}
             {hasContactAccess && listing.professional ? (
               <>
-                <ul className="my-5 space-y-2 p-0 text-sm text-start-cream/65">
+                <ul className="my-6 space-y-3 p-0 text-base leading-7 text-start-cream/70">
                   {listing.professional.phone && <li>Tél. : <a href={`tel:${listing.professional.phone}`} onClick={() => handleContactClick("phone")} className="font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold">{listing.professional.phone}</a></li>}
-                  {listing.professional.email && <li>E-mail : <a href={`mailto:${listing.professional.email}`} onClick={() => handleContactClick("email")} className="break-all font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold">{listing.professional.email}</a></li>}
-                  {listing.professional.postalAddress && <li>Adresse : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.professional.postalAddress)}`} target="_blank" rel="noreferrer" onClick={() => handleContactClick("address")} className="font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold">{listing.professional.postalAddress}</a></li>}
+                  {listing.professional.email && <li className="break-words">E-mail : <a href={`mailto:${listing.professional.email}`} onClick={() => handleContactClick("email")} className="font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold">{listing.professional.email}</a></li>}
+                  {professionalAddress && <li className="break-words [overflow-wrap:anywhere]">Adresse : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(professionalAddress)}`} target="_blank" rel="noreferrer" onClick={() => handleContactClick("address")} className="font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold">{professionalAddress}</a></li>}
+                  {professionalWebsite && <li className="break-words [overflow-wrap:anywhere]">Site internet : <a href={professionalWebsite} target="_blank" rel="noreferrer" className="font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold">{professionalWebsite}</a></li>}
                 </ul>
-                <a href={listing.professional.email ? `mailto:${listing.professional.email}` : `tel:${listing.professional.phone}`} onClick={() => handleContactClick(listing.professional?.email ? "email" : "phone")} className="flex w-full items-center justify-center rounded-xl bg-start-gold px-5 py-3 font-bold text-start-ink hover:bg-[#d5b66f]">
+                {canContactDirectly && <a href={listing.professional.email ? `mailto:${listing.professional.email}` : `tel:${listing.professional.phone}`} onClick={() => handleContactClick(listing.professional?.email ? "email" : "phone")} className="flex w-full items-center justify-center rounded-xl bg-start-gold px-5 py-3 font-bold text-start-ink hover:bg-[#d5b66f]">
                   Contacter
-                </a>
+                </a>}
               </>
             ) : isAuthenticated ? (
               <div className="mt-6 rounded-xl border border-start-gold/20 bg-start-gold/[.055] p-5">

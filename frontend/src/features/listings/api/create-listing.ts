@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "../../../lib/supabase/database.types";
 import { getSupabaseClient } from "../../../lib/supabase/client";
 import { geocodeFrenchLocation } from "../../maps/api/geocode-listing-location";
+import { isWebsiteFieldUnavailable } from "../../profiles/api/profile-contact-compat";
 
 export type CreateListingInput = {
   ownerId: string;
@@ -18,6 +19,7 @@ export type CreateListingInput = {
   phone: string;
   email: string;
   postalAddress: string;
+  websiteUrl: string;
   images: File[];
   fieldValues: { fieldId: string; value: string | number | boolean | string[] }[];
 };
@@ -100,12 +102,18 @@ export async function createListing(input: CreateListingInput, client: SupabaseC
       if (imageRowsError) throw imageRowsError;
     }
 
-    const { error: contactError } = await client.from("profile_contacts").upsert({
+    const contactPayload = {
       profile_id: input.ownerId,
       phone: input.phone.trim(),
       public_email: input.email.trim().toLowerCase(),
       postal_address: input.postalAddress.trim(),
-    }, { onConflict: "profile_id" });
+      ...(input.websiteUrl.trim() ? { website_url: input.websiteUrl.trim() } : {}),
+    };
+    let { error: contactError } = await client.from("profile_contacts").upsert(contactPayload, { onConflict: "profile_id" });
+    if (contactError && isWebsiteFieldUnavailable(contactError)) {
+      const { website_url: _websiteUrl, ...legacyContactPayload } = contactPayload;
+      ({ error: contactError } = await client.from("profile_contacts").upsert(legacyContactPayload, { onConflict: "profile_id" }));
+    }
     if (contactError) throw contactError;
 
     const { data: published, error: publishError } = await client.from("listings")
@@ -119,6 +127,10 @@ export async function createListing(input: CreateListingInput, client: SupabaseC
   } catch (uploadError) {
     if (uploadedPaths.length > 0) await client.storage.from("listing-images").remove(uploadedPaths);
     await client.from("listings").delete().eq("id", data.id);
+    const cause = uploadError instanceof Error ? uploadError.message : "";
+    if (/abonnement professionnel actif/i.test(cause)) {
+      throw new Error("Votre accès professionnel n’est pas actif. Vérifiez votre abonnement ou votre autorisation gratuite.", { cause: uploadError });
+    }
     throw new Error("Impossible de publier l’annonce. Aucun enregistrement incomplet n’a été conservé.", { cause: uploadError });
   }
 

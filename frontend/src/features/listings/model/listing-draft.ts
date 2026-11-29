@@ -6,7 +6,9 @@ export function readListingDraft(storage: Pick<Storage, "getItem"> = localStorag
   try {
     const raw = storage.getItem(LISTING_DRAFT_KEY);
     if (!raw) return listingCreationDefaults;
-    const result = listingCreationSchema.safeParse(JSON.parse(raw));
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return listingCreationDefaults;
+    const result = listingCreationSchema.safeParse({ ...listingCreationDefaults, ...parsed });
     return result.success ? result.data : listingCreationDefaults;
   } catch {
     return listingCreationDefaults;

@@ -20,6 +20,7 @@ export const profileFormSchema = z.object({
   phone: z.string().trim().max(30),
   publicEmail: optionalEmail,
   postalAddress: z.string().trim().max(300),
+  websiteUrl: optionalUrl,
 });
 
 export type ProfileFormValues = z.infer<typeof profileFormSchema>;

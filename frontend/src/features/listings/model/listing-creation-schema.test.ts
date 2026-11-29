@@ -11,6 +11,7 @@ const validListing = {
   phone: "0600000000",
   email: "contact@example.test",
   postalAddress: "10 rue de la Paix, Paris",
+  websiteUrl: "",
 };
 
 describe("listingCreationSchema", () => {

@@ -55,6 +55,13 @@ Créer deux environnements GitHub protégés, `staging` et `production`, puis d�
 
 L’environnement `production` doit exiger une approbation. Le workflow `Déployer les migrations Supabase` est manuel : il affiche d’abord le dry-run, puis applique les migrations versionnées.
 
+La migration `202611290001_add_professional_website.sql` doit être appliquée
+avant d'utiliser en production le champ « Site internet » des profils et des
+annonces professionnelles. Elle ajoute `profile_contacts.website_url` et met à
+jour les RPC `update_my_profile` et `get_listing_detail`. Déployer d'abord la
+migration (staging puis production), puis le frontend ; l'ancien frontend reste
+compatible pendant la transition.
+
 ## Déroulement recommandé
 
 1. Ouvrir une pull request vers `develop` et attendre les trois jobs de qualité.
@@ -73,6 +80,10 @@ Lancer ensuite `npm run smoke:deployment -- https://domaine-cible.example` ou le
 - inscription, connexion, déconnexion et callback OAuth fonctionnent ;
 - les routes particulier, professionnel et admin appliquent les bons droits ;
 - publication, image, favori, avis et signalement fonctionnent ;
+- l'adresse professionnelle complète et le lien « Site internet » apparaissent
+  dans une fiche pro, sur desktop et sur mobile ;
+- la Hero et le carrousel des catégories restent lisibles à 320px, 390px,
+  768px, 1024px et 1440px ;
 - aucun secret ni message technique sensible n’apparaît dans le navigateur ;
 - les erreurs Supabase, webhooks et paiements sont surveillées côté plateforme.
 

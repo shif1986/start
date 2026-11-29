@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
 import { mockListings } from "../data/mockListings";
 import { homeCategories } from "../data/categories";
-import CategoryCard from "../components/CategoryCard";
+import CategoryIcon from "../components/CategoryIcon";
 import ListingCard from "../components/ListingCard";
 import StartNetworkCycle from "../components/StartNetworkCycle";
 import ThemeToggle from "../components/ThemeToggle";
@@ -35,25 +35,13 @@ function SearchByLocation({
       <HeroGradientBackdrop />
       <ThemeToggle />
 
-      <div
-        className="relative z-10 flex w-full max-w-[520px] min-w-0 flex-col items-center justify-self-center text-center max-lg:order-2 max-lg:max-w-[560px]"
-      >
-        <div className="flex w-full items-center gap-4 font-hero text-[clamp(.62rem,.8vw,.84rem)] font-medium tracking-[.08em] text-start-gold uppercase max-sm:gap-3 max-sm:text-[.58rem] max-sm:tracking-[.07em]">
-          <span
-            className="h-px min-w-4 flex-1 bg-gradient-to-r from-transparent to-start-gold/75"
-            aria-hidden="true"
-          />
-          <span className="shrink-0">Site d’annonce professionnel</span>
-          <span
-            className="h-px min-w-4 flex-1 bg-gradient-to-l from-transparent to-start-gold/75"
-            aria-hidden="true"
-          />
-        </div>
+      <div className="home-hero-copy relative z-10 flex w-full max-w-[520px] min-w-0 flex-col items-center justify-self-center text-center max-lg:order-2 max-lg:max-w-[560px]">
+        <div className="home-hero-eyebrow">Site d’annonce professionnel</div>
 
-        <h1 className="mt-18 flex w-[min(100%,370px)] flex-col items-stretch font-hero leading-none max-lg:mt-14 max-lg:w-[min(100%,400px)] max-sm:mt-11 max-sm:w-[min(100%,290px)]">
+        <h1 className="home-hero-brand">
           <span className="sr-only">START Réseau Chrétien Professionnel</span>
           <span
-            className="flex w-full items-center justify-between text-[clamp(2.25rem,4vw,3.6rem)] font-medium tracking-[.025em] text-[#f5f5f3] max-sm:tracking-0"
+            className="home-hero-brand__letters"
             aria-hidden="true"
           >
             <span>S</span>
@@ -98,48 +86,20 @@ function SearchByLocation({
             <span>R</span>
             <span>T</span>
           </span>
-          <span
-            className="mt-3 flex w-full items-center justify-center gap-[clamp(18px,4vw,34px)] whitespace-nowrap text-[clamp(.65rem,.88vw,.88rem)] font-normal tracking-[.26em] text-[#f5f5f3]/90 max-lg:text-[.88rem] max-lg:tracking-[.23em] max-sm:mt-4 max-sm:gap-4 max-sm:text-[.6rem] max-sm:tracking-[.14em]"
-            aria-hidden="true"
-          >
-            <span>RÉSEAU</span>
-            <span>CHRÉTIEN</span>
-          </span>
-          <span
-            className="mt-7 flex w-full items-center gap-2.5 max-sm:mt-6 max-sm:gap-2"
-            aria-hidden="true"
-          >
-            <span className="h-[.5px] min-w-3 flex-1 bg-start-gold/55" />
-            <span className="relative flex min-h-12 w-[82%] items-center justify-center px-[clamp(16px,3vw,34px)] text-[clamp(.72rem,1.15vw,1.05rem)] font-semibold tracking-[.3em] text-start-gold max-sm:min-h-10 max-sm:w-[90%] max-sm:px-3 max-sm:text-[.64rem] max-sm:tracking-[.14em]">
-              <svg
-                className="absolute inset-0 size-full"
-                viewBox="0 0 620 64"
-                fill="none"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M18 1h584l17 31-17 31H18L1 32 18 1Z"
-                  stroke="currentColor"
-                  strokeWidth="0.75"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-              <span className="relative">PROFESSIONNEL</span>
-            </span>
-            <span className="h-[.5px] min-w-3 flex-1 bg-start-gold/55" />
-          </span>
         </h1>
 
-        <p className="mt-16 max-w-[470px] font-hero text-[clamp(.86rem,1.05vw,1.02rem)] leading-[1.65] font-normal text-start-cream/78 max-lg:mt-14 max-lg:text-base max-sm:mt-12 max-sm:max-w-[330px] max-sm:text-sm max-sm:leading-7">
+        <div className="home-hero-tagline">Réseau chrétien professionnel</div>
+
+        <p className="home-hero-message">
           Valoriser votre entreprise et{" "}
           <span className="text-start-gold">soutenir l’économie</span>
-          <br className="max-sm:hidden" /> qui porte nos valeurs.
+          <br /> qui porte nos valeurs.
         </p>
 
-        <div className="mt-20 flex items-center justify-center gap-4 max-lg:mt-17 max-sm:mt-14 max-sm:w-full max-sm:flex-col">
+        <div className="home-hero-actions">
           <Link
             to="/publier"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border-start-gold bg-transparent px-5 font-bold text-start-gold [border-style:solid] [border-width:.5px] transition hover:-translate-y-0.5 hover:bg-start-gold/10"
+            className="home-hero-primary"
           >
             Rejoindre le réseau
             <span className="ml-3" aria-hidden="true">
@@ -148,7 +108,7 @@ function SearchByLocation({
           </Link>
           <Link
             to="/annonces"
-            className="text-sm font-semibold text-start-cream/65 transition hover:text-start-gold"
+            className="home-hero-secondary"
           >
             Découvrir les annonces
           </Link>
@@ -182,6 +142,7 @@ function SearchByLocation({
 
 export default function HomePage() {
   const [selectedDepartment, setSelectedDepartment] = useState("");
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
   const dataSource = getDataSource();
   const listingsQuery = useAllListings({
     search: null,
@@ -192,6 +153,17 @@ export default function HomePage() {
   const realListings = listingsQuery.data ?? [];
   const homeListings = dataSource === "supabase" ? realListings : mockListings;
   const featuredListings = homeListings.slice(0, 8);
+  const activeCategory = homeCategories[activeCategoryIndex] ?? homeCategories[0];
+  const activeCategoryCount = homeListings.filter(
+    (listing) => listing.categorySlug === activeCategory.slug,
+  ).length;
+  const categoryPreviews = homeCategories
+    .slice(activeCategoryIndex + 1)
+    .concat(homeCategories.slice(0, activeCategoryIndex));
+
+  function selectCategory(index: number) {
+    setActiveCategoryIndex((index + homeCategories.length) % homeCategories.length);
+  }
 
   function handleDepartmentSelect(department: string) {
     setSelectedDepartment((current) =>
@@ -223,10 +195,10 @@ export default function HomePage() {
           </div>
           <Link
             to="/annonces"
-            className="shrink-0 rounded-lg border border-start-cream/20 px-5 py-3 font-semibold text-start-cream transition hover:border-start-gold hover:text-start-gold"
+            className="home-section-cta shrink-0 rounded-lg px-5 py-3 font-semibold transition"
           >
             Voir toutes les annonces{" "}
-            <span className="ml-3 text-start-gold" aria-hidden="true">
+            <span className="ml-3" aria-hidden="true">
               →
             </span>
           </Link>
@@ -257,39 +229,80 @@ export default function HomePage() {
           </div>
           <Link
             to="/categories"
-            className="shrink-0 rounded-lg border border-start-cream/20 px-5 py-3 text-sm font-semibold text-start-cream transition hover:border-start-gold hover:text-start-gold"
+            className="home-section-cta shrink-0 rounded-lg px-5 py-3 text-sm font-semibold transition"
           >
             Voir toutes les catégories{" "}
-            <span className="ml-3 text-start-gold" aria-hidden="true">
+            <span className="ml-3" aria-hidden="true">
               →
             </span>
           </Link>
         </div>
-        <div className="home-category-explorer relative z-10">
-          <CategoryCard
-            category={homeCategories[0]}
-            compact
-            homeLayout="spotlight"
-            count={
-              homeListings.filter(
-                (listing) => listing.categorySlug === homeCategories[0].slug,
-              ).length
-            }
-          />
-          <div className="home-category-rail">
-          {homeCategories.slice(1).map((category) => (
-            <CategoryCard
-              key={category.id}
-              category={category}
-              compact
-              homeLayout="rail"
-              count={
-                homeListings.filter(
-                  (listing) => listing.categorySlug === category.slug,
-                ).length
-              }
-            />
-          ))}
+        <div className="home-category-carousel relative z-10">
+          <div className="home-category-stage">
+            <div className="home-category-active">
+              <div className="home-category-active__surface">
+                <div
+                  className="home-category-active__image"
+                  style={activeCategory.image ? { backgroundImage: `url(${activeCategory.image})` } : undefined}
+                  aria-hidden="true"
+                />
+                <div className="home-category-active__content">
+                  <span className="home-category-active__position">
+                    {String(activeCategoryIndex + 1).padStart(2, "0")} / {String(homeCategories.length).padStart(2, "0")}
+                  </span>
+                  <h3>{activeCategory.label}</h3>
+                  <div className="home-category-active__subcategories" aria-label={`Sous-catégories ${activeCategory.label}`}>
+                    {activeCategory.subcategories.slice(0, 3).map((subcategory) => (
+                      <span key={subcategory}>{subcategory}</span>
+                    ))}
+                  </div>
+                  <span className="home-category-active__count">{activeCategoryCount} annonce{activeCategoryCount === 1 ? "" : "s"}</span>
+                </div>
+                <div className="home-category-active__controls">
+                  <button type="button" onClick={() => selectCategory(activeCategoryIndex - 1)} aria-label="Catégorie précédente">←</button>
+                  <button type="button" onClick={() => selectCategory(activeCategoryIndex + 1)} aria-label="Catégorie suivante">→</button>
+                </div>
+                <Link
+                  to={`/annonces?category=${encodeURIComponent(activeCategory.slug)}`}
+                  className="home-category-active__link"
+                  aria-label={`Voir les annonces ${activeCategory.label}`}
+                />
+              </div>
+            </div>
+
+            <div className="home-category-preview-deck" aria-label="Autres catégories">
+              {categoryPreviews.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  className="home-category-preview"
+                  style={category.image ? { backgroundImage: `url(${category.image})` } : undefined}
+                  onClick={() => selectCategory(homeCategories.findIndex((item) => item.id === category.id))}
+                  aria-label={`Afficher ${category.label}`}
+                >
+                  <span className="home-category-preview__shade" />
+                  <span className="home-category-preview__content">
+                    <CategoryIcon name={category.icon} className="size-5" />
+                    <span>{category.shortLabel ?? category.label}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="home-category-tabs" role="tablist" aria-label="Catégories à parcourir">
+            {homeCategories.map((category, index) => (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={index === activeCategoryIndex}
+                className={index === activeCategoryIndex ? "is-active" : undefined}
+                onClick={() => selectCategory(index)}
+              >
+                {category.shortLabel ?? category.label}
+              </button>
+            ))}
           </div>
         </div>
       </section>

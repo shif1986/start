@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+const optionalUrl = z.string().trim().max(500).refine(
+  (value) => value === "" || /^https:\/\//i.test(value),
+  "Utilisez une adresse HTTPS.",
+);
+
 export const priceUnits = ["fixed", "hour", "day", "month", "quote"] as const;
 
 export const listingCreationSchema = z.object({
@@ -16,6 +21,7 @@ export const listingCreationSchema = z.object({
   phone: z.string().trim().min(5, "Indiquez un numéro de téléphone.").max(30),
   email: z.email("Indiquez une adresse e-mail valide.").max(160),
   postalAddress: z.string().trim().min(5, "Indiquez une adresse professionnelle.").max(300),
+  websiteUrl: optionalUrl,
   dynamicValues: z.record(z.string(), z.unknown()),
 });
 
@@ -35,6 +41,7 @@ export const listingCreationDefaults: ListingCreationValues = {
   phone: "",
   email: "",
   postalAddress: "",
+  websiteUrl: "",
   dynamicValues: {},
 };
 

@@ -72,9 +72,9 @@ export type Database = {
         Relationships: [];
       };
       profile_contacts: {
-        Row: { profile_id: string; phone: string | null; public_email: string | null; postal_address: string | null; updated_at: string };
-        Insert: { profile_id: string; phone?: string | null; public_email?: string | null; postal_address?: string | null; updated_at?: string };
-        Update: { phone?: string | null; public_email?: string | null; postal_address?: string | null; updated_at?: string };
+        Row: { profile_id: string; phone: string | null; public_email: string | null; postal_address: string | null; website_url: string | null; updated_at: string };
+        Insert: { profile_id: string; phone?: string | null; public_email?: string | null; postal_address?: string | null; website_url?: string | null; updated_at?: string };
+        Update: { phone?: string | null; public_email?: string | null; postal_address?: string | null; website_url?: string | null; updated_at?: string };
         Relationships: [];
       };
       categories: {
@@ -427,6 +427,7 @@ export type Database = {
           p_postal_address?: string | null;
           p_public_email?: string | null;
           p_username: string;
+          p_website_url?: string | null;
         };
         Returns: undefined;
       };
@@ -528,6 +529,7 @@ export type Database = {
           seller_is_verified: boolean;
           seller_phone: string | null;
           seller_postal_address: string | null;
+          seller_website_url: string | null;
           seller_username: string | null;
           slug: string;
           status: Database["public"]["Enums"]["listing_status"];

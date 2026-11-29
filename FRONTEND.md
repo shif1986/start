@@ -114,6 +114,25 @@ Exemples : `bg-start-ink`, `text-start-cream`, `border-start-gold` et
 utilitaires Tailwind. `App.css` est conservé temporairement comme archive de la
 maquette précédente, mais il n'est plus chargé par l'application.
 
+### Responsive de l'accueil et du dépôt d'annonce
+
+La Hero de l'accueil utilise les classes `.home-hero-*` définies dans
+`src/index.css`. La composition reste en deux colonnes sur grand écran, se
+recompose en une colonne sous `1024px`, puis réduit progressivement les espaces,
+la taille de marque et les boutons sous `640px` et `420px`. Les contrôles restent
+centrés et le bouton principal conserve une zone tactile d'au moins 56px.
+
+La section « Parcourir les catégories » conserve son carrousel de cartes
+superposées sur desktop/tablette. Sous `860px`, la carte active laisse davantage
+de place aux cartes secondaires ; sous `640px`, la carte active occupe toute la
+largeur et les cartes secondaires passent en bandeau inférieur. Les onglets
+passent de six colonnes à trois et les textes restent lisibles sans débordement.
+
+Les champs `select` du formulaire d'annonce utilisent une flèche cohérente avec
+le thème START et un retrait droit confortable (`3.5rem`). La règle est adaptée
+au thème clair et désactivée pour les listes multiples. Toute nouvelle règle
+responsive doit être vérifiée à 320px, 390px, 768px, 1024px et 1440px.
+
 ## 4. Commandes depuis la racine
 
 ### Composant d’accueil — START Network Cycle
@@ -263,6 +282,23 @@ La navigation courte privilégie : Véhicules, Immobilier, Emploi, Services, Mai
 Les URLs de filtre utilisent `/annonces?category=<slug>`. Les futures pages SEO pourront reprendre les mêmes slugs, par exemple `/vehicules`, `/services`, `/materiel-professionnel`, `/commerce-entreprise` et `/btp-industrie`.
 
 Les filtres géographiques utilisent `/annonces?country=<pays>&department=<subdivision>`. Les pays disponibles sont actuellement `France` et `Suisse`. La France propose ses 101 départements, dont les cinq DROM ; la Suisse propose ses 26 cantons. Changer de pays réinitialise la subdivision sélectionnée. Les annonces existantes sans valeur `country` explicite sont considérées françaises pendant la phase de maquette.
+
+### Coordonnées professionnelles et site internet
+
+Le profil professionnel peut enregistrer un `websiteUrl` HTTPS facultatif dans
+`profile_contacts`. Le champ est disponible dans les paramètres du profil, dans
+le formulaire de dépôt et dans l'édition d'une annonce. Les fiches publiques
+affichent l'adresse complète (adresse, ville et département) ainsi que le lien
+du site lorsqu'il est renseigné. En l'absence de valeur explicite, un domaine
+professionnel présent dans l'e-mail est proposé comme lien de secours ; les
+fournisseurs publics (Gmail, Outlook, Yahoo, iCloud, Proton, etc.) ne sont pas
+convertis automatiquement.
+
+La migration Supabase correspondante est
+`backend/supabase/migrations/202611290001_add_professional_website.sql`. Elle
+ajoute la colonne et met à jour les RPC de profil et de détail d'annonce. Le
+front conserve une compatibilité temporaire avec les environnements où la
+migration n'a pas encore été appliquée.
 
 ## 9. Ordre de réalisation TDD
 

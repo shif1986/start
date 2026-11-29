@@ -29,6 +29,10 @@ La recette post-déploiement, les alertes, sauvegardes et incidents sont documen
 
 Les règles d'accès aux coordonnées professionnelles sont documentées dans [docs/SECURITE_COORDONNEES_PROFESSIONNELLES.md](docs/SECURITE_COORDONNEES_PROFESSIONNELLES.md).
 
+Le champ de site internet des profils professionnels, l'adresse complète et la
+migration Supabase associée sont décrits dans [FRONTEND.md](FRONTEND.md) et
+[docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+
 L'installation de Docker, la configuration de Supabase local et la recette complète sont documentées dans [docs/TESTS_LOCAUX.md](docs/TESTS_LOCAUX.md).
 
 ## Validation

@@ -12,7 +12,7 @@ import { profileFormSchema, type ProfileFormValues } from "../features/profiles/
 import { profileKeys } from "../features/profiles/model/profile-keys";
 import { queryClient } from "../lib/query-client";
 
-const emptyValues: ProfileFormValues = { username: "", displayName: "", companyName: "", avatarUrl: "", bio: "", city: "", phone: "", publicEmail: "", postalAddress: "" };
+const emptyValues: ProfileFormValues = { username: "", displayName: "", companyName: "", avatarUrl: "", bio: "", city: "", phone: "", publicEmail: "", postalAddress: "", websiteUrl: "" };
 
 export default function EditProfessionalProfilePage() {
   const { user } = useAuth();
@@ -29,7 +29,7 @@ export default function EditProfessionalProfilePage() {
       form.reset({
         username: profileQuery.data.username, displayName: profileQuery.data.displayName, companyName: profileQuery.data.companyName ?? "",
         avatarUrl: profileQuery.data.avatarUrl ?? "", bio: profileQuery.data.bio ?? "", city: profileQuery.data.city ?? "",
-        phone: contacts.phone, publicEmail: contacts.publicEmail, postalAddress: contacts.postalAddress,
+        phone: contacts.phone, publicEmail: contacts.publicEmail, postalAddress: contacts.postalAddress, websiteUrl: contacts.websiteUrl,
       });
     }).catch(() => { if (!cancelled) setLoadError("Impossible de charger toutes vos coordonnées."); });
     return () => { cancelled = true; };
@@ -55,12 +55,13 @@ export default function EditProfessionalProfilePage() {
     { name: "city", label: "Ville" }, { name: "phone", label: "Téléphone", type: "tel" },
     { name: "publicEmail", label: "E-mail professionnel public", type: "email" },
     { name: "postalAddress", label: "Adresse postale" },
+    { name: "websiteUrl", label: "Site internet", type: "url", placeholder: "https://votre-site.fr" },
   ];
 
   return <AccountShell eyebrow="Profil professionnel" title="Modifier votre profil" description="Ces informations alimentent votre page publique. Les coordonnées restent soumises aux règles d’accès du réseau." navigation={[...professionalAccountNavigation]}>
     {loadError && <p role="alert" className="mb-5 rounded-xl border border-network-red/30 p-4 text-red-200">{loadError}</p>}
     <form onSubmit={form.handleSubmit(submit)} className="grid max-w-3xl gap-5 rounded-2xl border border-start-cream/10 bg-[#121418] p-6 max-sm:p-4">
-      <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">{fields.map((field) => <label key={field.name} className={field.name === "postalAddress" || field.name === "avatarUrl" ? "grid gap-2 sm:col-span-2" : "grid gap-2"}><span className="text-sm font-semibold">{field.label}</span><input {...form.register(field.name)} type={field.type} placeholder={field.placeholder} className={inputClass} />{form.formState.errors[field.name]?.message && <span className="text-sm text-red-200">{form.formState.errors[field.name]?.message}</span>}</label>)}</div>
+      <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">{fields.map((field) => <label key={field.name} className={field.name === "postalAddress" || field.name === "avatarUrl" || field.name === "websiteUrl" ? "grid gap-2 sm:col-span-2" : "grid gap-2"}><span className="text-sm font-semibold">{field.label}</span><input {...form.register(field.name)} type={field.type} placeholder={field.placeholder} className={inputClass} />{form.formState.errors[field.name]?.message && <span className="text-sm text-red-200">{form.formState.errors[field.name]?.message}</span>}</label>)}</div>
       <label className="grid gap-2"><span className="text-sm font-semibold">Présentation</span><textarea {...form.register("bio")} rows={6} className={inputClass} />{form.formState.errors.bio?.message && <span className="text-sm text-red-200">{form.formState.errors.bio.message}</span>}</label>
       {form.formState.errors.root?.message && <p role="alert" className="text-sm text-red-200">{form.formState.errors.root.message}</p>}
       {saved && <p role="status" className="text-sm text-network-blue">Profil enregistré. <Link className="font-semibold underline" to={`/professionnel/${form.getValues("username")}`}>Voir la page publique</Link></p>}

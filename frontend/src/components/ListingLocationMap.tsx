@@ -6,6 +6,7 @@ import {
   Tooltip,
   ZoomControl,
 } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 import type { Listing } from "../features/listings/model/listing.types";
 
 type ListingLocationMapProps = {
@@ -19,7 +20,7 @@ export default function ListingLocationMap({
     return (
       <section className="my-7 rounded-2xl border border-start-cream/10 bg-[#080c12]/60 px-5 py-6" aria-label={`Localisation de l’annonce à ${listing.city}`}>
         <span className="text-xs font-bold tracking-wider text-start-gold uppercase">Localisation</span>
-        <strong className="mt-2 block">{listing.city} · {listing.department}</strong>
+        <strong className="mt-2 block max-w-full break-words text-base leading-6">{listing.city} · {listing.department}</strong>
         <p className="mt-2 text-sm text-start-cream/55">La position précise n’a pas été renseignée.</p>
       </section>
     );
@@ -30,9 +31,9 @@ export default function ListingLocationMap({
       className="my-7 overflow-hidden rounded-2xl border border-start-cream/10 bg-[#080c12]/60"
       aria-label={`Localisation de l’annonce à ${listing.city}`}
     >
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
+      <div className="flex flex-wrap items-start justify-between gap-2 px-5 py-4 max-sm:flex-col">
         <span className="text-xs font-bold tracking-wider text-start-gold uppercase">Localisation</span>
-        <strong>
+        <strong className="min-w-0 max-w-full break-words text-right leading-6 max-sm:text-left">
           {listing.city} · {listing.department}
         </strong>
       </div>

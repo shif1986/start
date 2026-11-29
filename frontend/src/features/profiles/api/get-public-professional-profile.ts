@@ -4,6 +4,7 @@ import { getSupabaseClient } from "../../../lib/supabase/client";
 import type { Listing } from "../../listings/model/listing.types";
 import { countryName, fallbackListingImage } from "../../listings/api/listing-mapper";
 import { signListingImages } from "../../listings/api/sign-listing-images";
+import { isWebsiteFieldUnavailable } from "./profile-contact-compat";
 
 type PublicListingRow = Pick<Database["public"]["Tables"]["listings"]["Row"], "id" | "slug" | "title" | "description" | "price" | "currency" | "city" | "country_code" | "subdivision_code" | "subdivision_name" | "latitude" | "longitude" | "is_featured"> & {
   categories: Pick<Database["public"]["Tables"]["categories"]["Row"], "name" | "slug">;
@@ -19,7 +20,7 @@ export type PublicProfessionalProfile = {
   bio: string | null;
   city: string | null;
   isVerified: boolean;
-  contacts: { phone: string | null; publicEmail: string | null; postalAddress: string | null } | null;
+  contacts: { phone: string | null; publicEmail: string | null; postalAddress: string | null; websiteUrl: string | null } | null;
   listings: Listing[];
 };
 
@@ -47,9 +48,15 @@ export async function getPublicProfessionalProfile(username: string, includeCont
 
   let contacts: PublicProfessionalProfile["contacts"] = null;
   if (includeContacts) {
-    const contactResult = await client.from("profile_contacts").select("phone,public_email,postal_address").eq("profile_id", profileResult.data.id).maybeSingle();
-    if (contactResult.error) throw new Error("Impossible de vérifier les coordonnées de ce professionnel.", { cause: contactResult.error });
-    if (contactResult.data) contacts = { phone: contactResult.data.phone, publicEmail: contactResult.data.public_email, postalAddress: contactResult.data.postal_address };
+    const contactResult = await client.from("profile_contacts").select("phone,public_email,postal_address,website_url").eq("profile_id", profileResult.data.id).maybeSingle();
+    if (contactResult.error && isWebsiteFieldUnavailable(contactResult.error)) {
+      const legacyResult = await client.from("profile_contacts").select("phone,public_email,postal_address").eq("profile_id", profileResult.data.id).maybeSingle();
+      if (legacyResult.error) throw new Error("Impossible de vérifier les coordonnées de ce professionnel.", { cause: legacyResult.error });
+      if (legacyResult.data) contacts = { phone: legacyResult.data.phone, publicEmail: legacyResult.data.public_email, postalAddress: legacyResult.data.postal_address, websiteUrl: null };
+    } else {
+      if (contactResult.error) throw new Error("Impossible de vérifier les coordonnées de ce professionnel.", { cause: contactResult.error });
+      if (contactResult.data) contacts = { phone: contactResult.data.phone, publicEmail: contactResult.data.public_email, postalAddress: contactResult.data.postal_address, websiteUrl: contactResult.data.website_url };
+    }
   }
 
   const listings: Listing[] = rows.map((row) => {
