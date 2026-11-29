@@ -1,4 +1,4 @@
-# Back-end — Place
+# Back-end — START
 
 Ce document est la référence unique pour le back-end Supabase. Le code se trouve dans `backend/supabase/`, mais **toutes les commandes se lancent depuis la racine du projet**. Il n'est jamais nécessaire d'exécuter `cd backend`.
 
@@ -22,16 +22,16 @@ Supabase apporte PostgreSQL, Auth, Storage et les fonctions RPC. La migration SQ
 Docker doit être démarré pour l'environnement Supabase local.
 
 ```bash
-npm run backend:start
-npm run backend:reset
-npm run backend:test
-npm run backend:stop
+npx supabase start --workdir backend
+npx supabase db reset --workdir backend
+npx supabase test db --workdir backend
+npx supabase stop --workdir backend
 ```
 
-- `backend:start` démarre les services locaux ;
-- `backend:reset` rejoue toutes les migrations puis le seed ;
-- `backend:test` lance les tests pgTAP ;
-- `backend:stop` arrête proprement les services.
+- `start` démarre les services locaux ;
+- `db reset` rejoue toutes les migrations puis le seed ;
+- `test db` lance les tests pgTAP ;
+- `stop` arrête proprement les services.
 
 ## 3. Organisation des fichiers
 
@@ -40,11 +40,13 @@ backend/
 └── supabase/
     ├── config.toml
     ├── migrations/
-    │   └── 202608120001_marketplace_foundation.sql
+    │   ├── 202608120001_marketplace_foundation.sql
+    │   └── 202608280001_harden_marketplace_foundation.sql
     ├── seed.sql
     └── tests/
         └── database/
-            └── marketplace.test.sql
+            ├── marketplace.test.sql
+            └── security.test.sql
 ```
 
 Chaque évolution de schéma reçoit une nouvelle migration horodatée. Une migration déjà partagée ou déployée ne doit pas être réécrite.
@@ -53,30 +55,33 @@ Chaque évolution de schéma reçoit une nouvelle migration horodatée. Une migr
 
 | Table | Responsabilité |
 |---|---|
-| `profiles` | identité publique, rôle et vérification |
+| `profiles` | identité privée, rôle, type de compte et vérification |
+| `profile_contacts` | coordonnées professionnelles protégées selon le type de compte et l'abonnement |
+| `public_profiles` | vue publique limitée, sans coordonnées privées |
 | `categories` | catégories et sous-catégories |
 | `category_fields` | définition des champs dynamiques |
 | `category_field_options` | options des champs select/multi-select |
 | `listings` | contenu principal et statut d'une annonce |
 | `listing_images` | métadonnées et ordre des images |
 | `listing_field_values` | valeur JSON d'un champ dynamique |
+| `listing_comments` | commentaires publics modérables des membres actifs |
 | `favorites` | relation unique utilisateur/annonce |
 | `reports` | signalements et traitement de modération |
 
-Les futures tables `conversations`, `messages`, `reviews`, `notifications`, `plans`, `payments` et `subscriptions` ne doivent être ajoutées qu'avec leur tranche fonctionnelle et leurs tests.
+Les avis structurés (`listing_reviews`), commentaires historiques, plans, abonnements, paiements de dons et événements Stripe sont également présents.
 
 ## 5. Workflow d'une annonce
 
 ```text
-draft → pending → published
-              ↘ rejected
-published → sold
-published → archived
+nouvelle annonce : draft → published
+published → sold | archived
+anciens parcours : draft ↔ pending, rejected → draft | archived
 ```
 
-- un vendeur crée seulement `draft` ou `pending` ;
-- un vendeur peut préparer, soumettre, vendre ou archiver son contenu ;
-- seul un modérateur/admin publie, refuse ou active `is_featured` ;
+- le dépôt multi-étapes crée d'abord la ligne technique puis la publie immédiatement après validation des champs et images ;
+- un professionnel doit avoir un abonnement actif pour créer ou publier ;
+- un professionnel peut modifier son annonce sans repasser par un brouillon ;
+- la modération peut refuser une annonce publiée, suspendre un profil et gérer `is_featured` ;
 - une annonce `published` possède obligatoirement `published_at` ;
 - le propriétaire d'une annonce ne peut jamais être changé par le vendeur.
 
@@ -98,10 +103,17 @@ Toutes les tables exposées ont RLS activé.
 
 - modifie uniquement son profil public ;
 - ne peut modifier ni son rôle ni son badge vérifié ;
-- crée et modifie uniquement ses annonces ;
 - gère uniquement ses favoris ;
 - crée ses propres signalements ;
-- stocke ses images uniquement sous `listing-images/{userId}/{listingId}/...`.
+- un particulier ne peut ni souscrire un abonnement professionnel ni créer une annonce ;
+- un particulier peut consulter les coordonnées d'un professionnel uniquement tant que celui-ci possède un abonnement actif ;
+- un professionnel avec abonnement actif peut créer et soumettre ses annonces et consulter les coordonnées professionnelles ;
+- un professionnel sans abonnement actif ne peut pas créer ni soumettre d'annonce et ne lit que ses propres coordonnées privées ;
+- un compte suspendu ne peut plus lire les coordonnées, commenter, créer ou soumettre une annonce ;
+- un membre actif peut commenter une annonce publiée et gérer uniquement ses propres commentaires ;
+- stocke ses images uniquement sous `listing-images/{userId}/{listingId}/...` lorsqu'il possède l'annonce.
+
+L'expiration d'un abonnement ne supprime ni le profil public ni les annonces déjà publiées. Ces contenus restent consultables, mais le téléphone, l'e-mail et l'adresse postale du professionnel expiré sont masqués aux particuliers dans `profile_contacts` comme dans `get_listing_detail`. Les commentaires sont disponibles aux membres actifs et peuvent être masqués par la modération. Les notes et avis structurés relèvent encore d'une tranche fonctionnelle distincte.
 
 ### Modérateur/admin
 
@@ -151,39 +163,9 @@ Elle retourne seulement les annonces publiées, place les annonces à la une en 
 
 Chaque tranche suit : **test pgTAP rouge → migration SQL → reset local → test vert → test RLS par rôle**.
 
-### Tranche B1 — fondation
+Les tranches fondation, sécurité/RLS, dépôt, coordonnées, abonnements, avis, signalements, modération, Stripe et dons possèdent des migrations et tests pgTAP. Après toute modification, la suite complète doit repartir d'une base locale réinitialisée avant un envoi distant.
 
-- [x] tables principales ;
-- [x] clés étrangères et contraintes ;
-- [x] index catalogue/propriétaire/modération ;
-- [x] trigger `updated_at` ;
-- [x] création automatique du profil ;
-- [x] RLS propriétaire/public/admin ;
-- [x] bucket et politiques Storage ;
-- [x] RPC de recherche ;
-- [ ] tests RLS avec utilisateurs simulés ;
-- [ ] tests détaillés des transitions de statut.
-
-### Tranche B2 — fiche et dépôt
-
-- valider la catégorie du champ dynamique par rapport à celle de l'annonce ;
-- valider la forme JSON selon `field_type` ;
-- ajouter une fonction transactionnelle de soumission ;
-- empêcher plus de 20 images par annonce ;
-- tester chaque échec avant d'ajouter la règle SQL.
-
-### Tranche B3 — favoris, profil et signalement
-
-- tester les lectures croisées interdites ;
-- tester l'unicité des favoris et signalements ;
-- ajouter les compteurs via vues ou requêtes agrégées, sans compteur client fiable.
-
-### Tranche B4 — administration
-
-- journal d'audit des actions sensibles ;
-- transitions de modération transactionnelles ;
-- tests d'impossibilité d'auto-promotion ;
-- tests d'accès anonyme, authentifié, modérateur et admin.
+Le total des assertions n'est pas figé dans ce document. Exécuter `npx supabase db reset --workdir backend`, puis `npx supabase test db --workdir backend` et exiger `Result: PASS`.
 
 ## 10. Règles de migration
 
@@ -207,4 +189,3 @@ Une tranche back-end est terminée uniquement quand :
 5. les scénarios anonyme, propriétaire, autre utilisateur et admin sont testés ;
 6. les entrées invalides échouent avec une règle explicite ;
 7. le front-end consomme un contrat typé et documenté dans `FRONTEND.md`.
-

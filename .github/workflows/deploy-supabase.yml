@@ -29,8 +29,6 @@ jobs:
     environment: ${{ inputs.environment }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: develop
       - uses: supabase/setup-cli@v1
         with:
           version: 2.113.0
@@ -60,9 +58,13 @@ jobs:
         run: |
           supabase functions deploy create-subscription-checkout --workdir backend
           supabase functions deploy create-customer-portal --workdir backend
+          supabase functions deploy delete-account --workdir backend
+          supabase functions deploy manage-professional-access --workdir backend
           supabase functions deploy create-donation-checkout --workdir backend
           supabase functions deploy get-donation-status --workdir backend
           supabase functions deploy stripe-webhook --workdir backend
+          supabase functions deploy reset-unmatched-stripe-subscription --workdir backend
+          supabase functions deploy confirm-subscription-checkout --workdir backend
       - name: Déployer les parcours Stripe immédiats
         if: inputs.scope == 'customer_portal_only'
         env:
