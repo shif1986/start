@@ -979,29 +979,6 @@ html[data-theme="light"] .listing-form select[multiple] {
   .home-hero-primary { width: min(100%, 290px); padding-inline: 24px; }
 }
 
-/* Production desktop alignment. The local preview remains the reference
-   profile; Vercel uses this scoped profile to keep the navigation and hero at
-   the same visual scale on a wider browser viewport. */
-@media (min-width: 80rem) {
-  html[data-layout-profile="compact-wide"] { font-size: 14px; }
-  html[data-layout-profile="compact-wide"] .desktop-navigation-logo .navigation-logo { width: 165px; }
-  html[data-layout-profile="compact-wide"] .desktop-navigation-primary { min-height: 48px; padding-block: 0; }
-  html[data-layout-profile="compact-wide"] .desktop-navigation-discovery { min-height: 36px; padding-block: 2px; }
-  html[data-layout-profile="compact-wide"] .home-hero { min-height: max(calc(100svh - 150px), 760px); }
-  html[data-layout-profile="compact-wide"] .france-map-shell { height: auto; aspect-ratio: 10 / 9; }
-  html[data-layout-profile="compact-wide"] .desktop-navigation-link { font-size: .82rem; }
-  html[data-layout-profile="compact-wide"] .navigation-action { font-size: .7rem; }
-  html[data-layout-profile="compact-wide"] .home-hero-eyebrow { font-size: .62rem; }
-  html[data-layout-profile="compact-wide"] .home-hero-brand__letters { font-size: clamp(2.85rem, 3.8vw, 4.1rem); }
-  html[data-layout-profile="compact-wide"] .home-hero-tagline { font-size: .62rem; }
-  html[data-layout-profile="compact-wide"] .home-hero-message { font-size: clamp(1.4rem, 1.8vw, 2rem); }
-  html[data-layout-profile="compact-wide"] .home-hero-primary { font-size: .86rem; }
-  html[data-layout-profile="compact-wide"] .home-listings-section h2,
-  html[data-layout-profile="compact-wide"] .home-categories-section h2 { font-size: clamp(1.65rem, 2.45vw, 2.4rem); }
-  html[data-layout-profile="compact-wide"] .home-category-active h3 { font-size: clamp(2rem, 3.05vw, 3rem); }
-  html[data-layout-profile="compact-wide"] .home-category-tabs button { font-size: .82rem; }
-}
-
 html[data-theme="light"] .france-map-summary [class*="text-start-cream"] {
   color: rgb(244 239 229 / 78%) !important;
 }
