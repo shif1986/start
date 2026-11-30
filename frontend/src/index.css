@@ -951,6 +951,33 @@ html[data-theme="light"] .listing-form select[multiple] {
 .home-hero-secondary { color: rgb(244 239 229 / 68%); font-size: .84rem; font-weight: 650; transition: color 180ms ease; }
 .home-hero-secondary:hover { color: #e1b84f; }
 
+/* Compact hero composition ----------------------------------------------
+   Reduce the desktop hero itself without applying a page-wide zoom. This
+   keeps the layout width stable while giving the map enough room to show its
+   complete outline, including Corsica. */
+@media (min-width: 70rem) {
+  .home-hero {
+    min-height: 600px;
+    padding-block: clamp(26px, 3.6vh, 42px);
+  }
+
+  .home-hero-copy {
+    max-width: 416px;
+    padding-block: clamp(12px, 2.4vh, 30px);
+  }
+
+  .home-hero-eyebrow { font-size: .72rem; }
+  .home-hero-brand { width: min(100%, 336px); margin-top: 30px; }
+  .home-hero-brand__letters { font-size: clamp(2.6rem, 4.25vw, 4.15rem); }
+  .home-hero-tagline { margin-top: 30px; font-size: .72rem; }
+  .home-hero-message { max-width: 448px; margin-top: 42px; font-size: clamp(1.3rem, 1.96vw, 1.96rem); }
+  .home-hero-actions { gap: 14px; margin-top: 34px; }
+  .home-hero-primary { min-height: 47px; padding-inline: 30px; font-size: .86rem; }
+  .home-hero-secondary { font-size: .7rem; }
+  .home-hero-map { max-width: 640px; }
+  .home-hero-map .france-map-shell { width: min(100%, 560px); height: auto; aspect-ratio: 10 / 9; }
+}
+
 @media (max-width: 1024px) {
   .home-hero-copy { padding-block: 10px; }
   .home-hero-eyebrow { font-size: clamp(.62rem, 1.5vw, .8rem); letter-spacing: clamp(.15em, 1.8vw, .24em); }

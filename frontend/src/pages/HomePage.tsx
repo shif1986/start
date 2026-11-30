@@ -115,7 +115,7 @@ function SearchByLocation({
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[800px] min-w-0 max-lg:order-1 max-lg:max-w-[680px] max-sm:max-w-[430px]">
+      <div className="home-hero-map relative z-10 mx-auto w-full max-w-[800px] min-w-0 max-lg:order-1 max-lg:max-w-[680px] max-sm:max-w-[430px]">
         <div className="france-map-shell mx-auto w-full">
           <Suspense fallback={<div className="aspect-[5/4] w-full animate-pulse rounded-2xl bg-start-cream/[.035]" role="status" aria-label="Chargement de la carte France et Suisse" />}>
             <FranceListingsMap
