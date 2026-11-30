@@ -26,7 +26,7 @@ function CategoryDropdown({
       <button
         type="button"
         onClick={() => navigate(`/annonces?category=${encodeURIComponent(category.slug)}`)}
-        className="border-0 bg-transparent p-0 whitespace-nowrap text-[.8rem] font-semibold text-start-cream/75 transition hover:text-start-gold group-focus-within/category:text-start-gold"
+        className="border-0 bg-transparent p-0 whitespace-nowrap text-[.86rem] font-semibold text-start-cream/75 transition hover:text-start-gold group-focus-within/category:text-start-gold"
       >
         {category.shortLabel ?? category.label}
       </button>
@@ -43,7 +43,7 @@ function CategoryDropdown({
                 <button
                   type="button"
                   onClick={() => navigate(`/annonces?category=${encodeURIComponent(category.slug)}&subcategory=${encodeURIComponent(subcategory)}`)}
-                  className="block w-full border-0 bg-transparent rounded-lg px-3 py-2 text-left text-sm leading-5 text-start-cream/65 transition hover:bg-start-cream/[.06] hover:text-start-cream focus-visible:bg-start-cream/[.06] focus-visible:text-start-gold focus-visible:outline-none"
+                  className="block w-full border-0 bg-transparent rounded-lg px-3 py-2 text-left text-[.9rem] leading-5 text-start-cream/65 transition hover:bg-start-cream/[.06] hover:text-start-cream focus-visible:bg-start-cream/[.06] focus-visible:text-start-gold focus-visible:outline-none"
                 >
                   {subcategory}
                 </button>

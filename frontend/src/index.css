@@ -485,7 +485,7 @@ button {
   }
 
   .desktop-navigation-logo .navigation-logo {
-    width: min(190px, 15vw);
+    width: min(205px, 15.5vw);
   }
 
   .desktop-navigation-links,
