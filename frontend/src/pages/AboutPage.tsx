@@ -58,7 +58,7 @@ export default function AboutPage() {
                   <span className="text-[.68rem] font-bold tracking-[.22em] text-start-gold uppercase">
                     Qui nous sommes
                   </span>
-                  <h2 className="mt-1 text-[clamp(2rem,4vw,3.5rem)] leading-none font-bold tracking-[-.045em] text-start-gold">
+                  <h2 className="mt-1 text-[30px] leading-[1.15] font-bold tracking-[-.03em] text-start-gold">
                     Cyril Cerdan
                   </h2>
                 </div>
@@ -117,7 +117,7 @@ export default function AboutPage() {
             <span className="text-xs font-bold tracking-[.18em] text-network-blue uppercase">
               Notre vision
             </span>
-            <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.35rem)] leading-tight font-semibold">
+            <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-.03em]">
               Faire de la connexion une force collective
             </h2>
             <p className="mt-5 leading-7 text-start-cream/60">
@@ -131,7 +131,7 @@ export default function AboutPage() {
             <span className="text-xs font-bold tracking-[.18em] text-network-yellow uppercase">
               Notre mission
             </span>
-            <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.35rem)] leading-tight font-semibold">
+            <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-.03em]">
               Mettre la foi en action
             </h2>
             <p className="mt-5 leading-7 text-start-cream/60">

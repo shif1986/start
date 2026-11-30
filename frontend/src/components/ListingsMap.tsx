@@ -10,6 +10,11 @@ const markerColors = ["#4DA3FF", "#FFB33D", "#FF4D4F"] as const;
 const franceCenter: [number, number] = [46.7, 3];
 const switzerlandCenter: [number, number] = [46.82, 8.23];
 type GeoPoint = [number, number];
+type ListingMarker = {
+  position: [number, number];
+  listings: Listing[];
+  color: (typeof markerColors)[number];
+};
 
 function normalizeLocation(value: string) {
   return value
@@ -143,12 +148,12 @@ function FitListings({ listings, selectedCountry }: { listings: Listing[]; selec
     const updateView = () => {
       const isCompact = map.getSize().x < 700;
       if (selectedCountry === "Suisse") {
-        map.setView([46.82, 8.23], isCompact ? 7.6 : 8.45, { animate: false });
+        map.setView([46.82, 8.23], isCompact ? 7.2 : 8.05, { animate: false });
         return;
       }
       map.setView(
         isCompact ? [46.7, 2.9] : [46.7, 3.8],
-        isCompact ? 6.2 : 6.9,
+        isCompact ? 5.8 : 6.5,
         { animate: false },
       );
     };
@@ -212,36 +217,33 @@ export default function ListingsMap({ listings, selectedCountry = "" }: { listin
         ?? (isSwiss
           ? swissCenter
           : franceAreas.get(normalizeLocation(listing.department)) ?? franceCenter);
-      return { listing, position };
+      const areaKey = isSwiss
+        ? "CH:Suisse"
+        : `FR:${normalizeLocation(listing.department || listing.city)}`;
+      return { listing, position, areaKey };
     });
 
-    const occurrences = new Map<string, number>();
-    const totals = new Map<string, number>();
-    points.forEach(({ position }) => {
-      const key = position.join(",");
-      totals.set(key, (totals.get(key) ?? 0) + 1);
+    const groups = new Map<string, { listings: Listing[]; latitude: number; longitude: number }>();
+    points.forEach(({ listing, position, areaKey }) => {
+      const group = groups.get(areaKey);
+      if (group) {
+        group.listings.push(listing);
+        group.latitude += position[0];
+        group.longitude += position[1];
+        return;
+      }
+      groups.set(areaKey, {
+        listings: [listing],
+        latitude: position[0],
+        longitude: position[1],
+      });
     });
 
-    return points.map(({ listing, position }, index) => {
-      const key = position.join(",");
-      const occurrence = occurrences.get(key) ?? 0;
-      occurrences.set(key, occurrence + 1);
-      const total = totals.get(key) ?? 1;
-      if (total === 1) return { listing, position, color: markerColors[index % markerColors.length] };
-
-      // Separate adverts published in the same city just enough to make each
-      // individual point selectable, while keeping them near that city.
-      const angle = (occurrence / total) * Math.PI * 2;
-      const distance = 0.035 * (1 + Math.floor(occurrence / 6));
-      return {
-        listing,
-        position: [
-          position[0] + Math.sin(angle) * distance,
-          position[1] + (Math.cos(angle) * distance) / Math.max(Math.cos(position[0] * Math.PI / 180), 0.25),
-        ] as [number, number],
-        color: markerColors[index % markerColors.length],
-      };
-    });
+    return [...groups.values()].map(({ listings: groupedListings, latitude, longitude }, index): ListingMarker => ({
+      listings: groupedListings,
+      position: [latitude / groupedListings.length, longitude / groupedListings.length],
+      color: markerColors[index % markerColors.length],
+    }));
   }, [franceDepartmentsGeoJson, listings, switzerlandGeoJson]);
 
   const franceOutlineGeoJson = useMemo(
@@ -297,24 +299,31 @@ export default function ListingsMap({ listings, selectedCountry = "" }: { listin
           }}
         />}
 
-        {markers.map(({ position, listing, color }) => {
+        {markers.map(({ position, listings: groupedListings, color }) => {
+          const firstListing = groupedListings[0];
+          const count = groupedListings.length;
           return (
             <CircleMarker
-              key={listing.id}
+              key={`${firstListing.country ?? "France"}-${firstListing.department ?? firstListing.city}`}
               center={position}
-              radius={5.5}
-              pathOptions={{ color: "#f4efe5", fillColor: color, fillOpacity: 0.94, opacity: 1, weight: 1.4 }}
+              radius={20}
+              pathOptions={{ color: "#f4efe5", fillColor: color, fillOpacity: 0.76, opacity: 1, weight: 1.1 }}
             >
-              <Tooltip direction="top" offset={[0, -8]}>
-                {listing.city} · {listing.title}
+              <Tooltip permanent direction="center" className="start-map-count" opacity={1}>
+                {count}
               </Tooltip>
               <Popup minWidth={230}>
                 <div className="grid gap-3 text-[#22221e]">
-                  <strong>{listing.city} · {listing.department} · {listing.country ?? "France"}</strong>
-                  <Link to={`/annonce/${listing.slug ?? listing.id}`} className="border-t border-black/10 pt-2 no-underline">
-                    <span className="block text-xs font-semibold text-[#9b762c] uppercase">{listing.category}</span>
-                    <span className="mt-1 block font-semibold text-[#22221e]">{listing.title}</span>
-                  </Link>
+                  <strong>{firstListing.department} · {firstListing.country ?? "France"}</strong>
+                  <span className="text-sm text-black/60">{count} annonce{count > 1 ? "s" : ""} dans cette zone</span>
+                  <div className="grid gap-2 border-t border-black/10 pt-2">
+                    {groupedListings.map((listing) => (
+                      <Link key={listing.id} to={`/annonce/${listing.slug ?? listing.id}`} className="no-underline">
+                        <span className="block text-xs font-semibold text-[#9b762c] uppercase">{listing.category}</span>
+                        <span className="mt-1 block font-semibold text-[#22221e]">{listing.title}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </Popup>
             </CircleMarker>

@@ -17,6 +17,18 @@ Fournir une base PostgreSQL sûre et versionnée pour :
 
 Supabase apporte PostgreSQL, Auth, Storage et les fonctions RPC. La migration SQL est la source de vérité : les changements manuels dans Studio ne remplacent jamais une migration.
 
+## Convention d'affichage des titres
+
+La taille des titres du carrousel de catégories est une règle du front-end et
+ne doit pas être stockée en base ni renvoyée par les fonctions RPC. Le titre de
+la carte active est rendue à `26px` avec un interligne de `1.15` (`24px` sur
+mobile), afin de rester proportionnée aux titres de section. Les cartes
+secondaires utilisent un libellé compact indépendant. Toute évolution de cette règle se documente dans
+`FRONTEND.md` et `GUIDE_FRONTEND.md`, puis se vérifie dans les vues responsive.
+Le contrat de données reste identique à tous les breakpoints (`320px` à
+`1440px`) : seul le conteneur et la disposition des cartes changent côté
+interface, jamais le titre, le slug ou le nombre d'annonces retourné.
+
 ## 2. Commandes depuis la racine
 
 Docker doit être démarré pour l'environnement Supabase local.

@@ -65,7 +65,7 @@ export default function ContactPage() {
           <aside className="relative overflow-hidden rounded-2xl border border-start-gold/20 bg-[radial-gradient(circle_at_top_left,rgba(199,164,93,.11),transparent_46%),#15171b] p-[clamp(26px,4vw,42px)] shadow-[0_24px_70px_rgba(0,0,0,.22)]">
             <span className="absolute top-0 left-0 h-full w-[2px] bg-gradient-to-b from-start-gold/80 via-start-gold/20 to-transparent" aria-hidden="true" />
             <span className="text-xs font-bold tracking-[.18em] text-start-gold uppercase">À votre écoute</span>
-            <h2 className="mt-4 text-[clamp(1.55rem,3vw,2.25rem)] leading-tight font-semibold">Chaque échange peut créer une nouvelle connexion.</h2>
+            <h2 className="mt-4 text-[30px] leading-[1.15] font-semibold tracking-[-.03em]">Chaque échange peut créer une nouvelle connexion.</h2>
             <p className="mt-5 leading-7 text-start-cream/58">Décrivez-nous votre besoin avec le plus de précision possible. Les informations transmises servent uniquement à traiter votre demande.</p>
             <a className="mt-5 inline-flex text-sm font-semibold text-start-gold underline decoration-start-gold/35 underline-offset-4 hover:decoration-start-gold" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <div className="mt-9 space-y-5 border-t border-start-cream/10 pt-7 text-sm text-start-cream/66">

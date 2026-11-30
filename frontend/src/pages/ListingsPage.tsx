@@ -7,13 +7,14 @@ import ListingCard from "../components/ListingCard";
 import ThemedPage from "../components/ThemedPage";
 import { normalizeListingFilters } from "../features/listings/model/listing-filters";
 import { useAllListings } from "../features/listings/hooks/use-all-listings";
+import { useListings } from "../features/listings/hooks/use-listings";
 import { getDataSource } from "../lib/data-source";
 
 const ListingsMap = lazy(() => import("../components/ListingsMap"));
 
 const filterControlClass =
   "h-12 w-full box-border rounded-xl border border-start-cream/15 bg-[#080c12] px-4 py-0 text-[.95rem] text-start-cream outline-none transition focus:border-start-gold max-sm:h-14 max-sm:text-base";
-const LISTINGS_PER_PAGE = 4;
+const LISTINGS_PER_PAGE = 3;
 
 function SelectChevron() {
   return (
@@ -72,11 +73,12 @@ export default function ListingsPage() {
     countryCode: listingFilters.countryCode,
     subdivision: listingFilters.subdivision,
   }, { enabled: dataSource === "supabase" });
+  const listingsQuery = useListings(listingFilters, { enabled: dataSource === "supabase" });
   const useDemoCatalog = dataSource === "static";
-  const filteredListings = useDemoCatalog ? staticFilteredListings : mapListingsQuery.data ?? [];
-  const mapListings = filteredListings;
-  const totalCount = filteredListings.length;
-  const isCatalogCountPending = dataSource === "supabase" && mapListingsQuery.isPending;
+  const filteredListings = useDemoCatalog ? staticFilteredListings : listingsQuery.data?.items ?? [];
+  const mapListings = useDemoCatalog ? staticFilteredListings : mapListingsQuery.data ?? [];
+  const totalCount = useDemoCatalog ? staticFilteredListings.length : listingsQuery.data?.totalCount ?? 0;
+  const isCatalogCountPending = dataSource === "supabase" && listingsQuery.isPending;
 
   const locationOptions = country === "Suisse" ? swissCantons : departments;
 
@@ -195,9 +197,9 @@ export default function ListingsPage() {
           </div>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-5 gap-y-12 max-md:gap-y-9 max-sm:gap-y-7">
-          {dataSource === "supabase" && mapListingsQuery.isPending ? (
+          {dataSource === "supabase" && listingsQuery.isPending ? (
             Array.from({ length: LISTINGS_PER_PAGE }, (_, index) => <span key={index} className="h-[390px] animate-pulse rounded-xl border border-start-cream/10 bg-start-cream/[.04]" aria-hidden="true" />)
-          ) : dataSource === "supabase" && mapListingsQuery.isError ? (
+          ) : dataSource === "supabase" && listingsQuery.isError ? (
             <div className="rounded-2xl border border-network-red/30 bg-network-red/[.06] p-10 text-center text-start-cream" role="alert">Impossible de charger les annonces. Veuillez réessayer dans quelques instants.</div>
           ) : totalCount > 0 ? (
             visibleListings.map((listing) => <ListingCard key={listing.id} listing={listing} />)
@@ -221,6 +223,15 @@ export default function ListingsPage() {
               </button>
             )}
             <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-start-cream/20 text-lg text-start-cream/70 transition hover:border-start-gold hover:text-start-gold disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label="Page précédente"
+                disabled={currentPage === 1}
+                onClick={() => goToPage(currentPage - 1)}
+              >
+                ←
+              </button>
               {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
                 <button
                   key={page}
@@ -233,6 +244,15 @@ export default function ListingsPage() {
                   {page}
                 </button>
               ))}
+              <button
+                type="button"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-start-cream/20 text-lg text-start-cream/70 transition hover:border-start-gold hover:text-start-gold disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label="Page suivante"
+                disabled={currentPage === pageCount}
+                onClick={() => goToPage(currentPage + 1)}
+              >
+                →
+              </button>
             </div>
           </nav>
         )}

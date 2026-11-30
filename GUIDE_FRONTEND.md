@@ -118,6 +118,36 @@ Principes conservés : lueur dorée subtile, header sans contour coloré et bord
 
 Les en-têtes de pages éditoriales suivent le modèle de Contact : titre directement posé sur le fond de page, centré dans une largeur maximale de `3xl`, sans carte, fond propre, bordure, arrondi ni ombre. Une ligne dorée, les trois points réseau, le surtitre, le titre et son introduction assurent seuls la hiérarchie. Les cartes de contenu commencent après un espacement fluide distinct.
 
+#### Titres du carrousel « Parcourir les catégories »
+
+Le titre de la carte active est volontairement aligné sur la hiérarchie
+générale des sections : `26px` (`24px` sur mobile), `font-weight: 750`,
+`line-height: 1.15` et `letter-spacing: -0.03em`. Cette valeur ne doit pas
+être remplacée par une échelle fluide plus grande sur desktop ou mobile. Les libellés des cartes
+secondaires restent compacts afin de laisser visibles les cartes superposées.
+
+Règles responsive et valeurs de composition :
+
+| Écran | Carte active | Cartes secondaires | Autres règles |
+| --- | --- | --- | --- |
+| `≥ 861px` | `42%` de largeur, décalage gauche de `12px` à `24px` | scène de `290px` à `360px`, cartes de `86px` à `122px`, chevauchement de `6px` à `10px` | bordures dorées de `0.6px`, pile à `40%` |
+| `641–860px` | `54%` de largeur | scène de `300px` à `360px`, pile à `50%`, cartes de `78px` à `100px` | composition resserrée pour tablette |
+| `≤ 640px` | `54%` de largeur, scène de `300px` | pile pleine hauteur à partir de `50%`, cartes de `30px` à `40px` | onglets en trois colonnes |
+
+À partir de `861px`, les onglets suivent la géométrie des cartes avec une
+largeur de `90.3%` et une première colonne de `46.5%`, puis cinq colonnes
+égales. Cette grille maintient chaque libellé centré sous sa carte, notamment
+le dernier onglet « Véhicules ».
+
+La navigation desktop utilise `14px` pour les liens principaux, `12px` pour
+les catégories et un logo limité à `205px`. Les titres `h1` et `h2` de page et
+de section suivent la même base de `30px`. La Hero desktop conserve une hauteur
+minimale de `650px`, un logo de `360px` et une carte de `600px` ; sous `1024px`,
+la marque passe à `320px` et le message à `420px`, puis à `270px`/`280px` sous
+`640px` et `245px`/`250px` sous `420px`. Les CTA s'empilent sous `640px`. Toute
+modification de ces valeurs doit être vérifiée aux breakpoints `320px`, `390px`,
+`640px`, `768px`, `861px`, `1024px` et `1440px`.
+
 ### 3.5 Hero protégée
 
 La Hero actuelle est réalisée et validée. Ne pas la redessiner dans la migration du Design System. Toute harmonisation future de variables communes doit être isolée, vérifiée à chaque breakpoint et ne pas altérer son rendu.

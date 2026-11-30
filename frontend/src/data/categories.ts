@@ -37,7 +37,7 @@ function selectCategories(slugs: string[]) {
   return slugs.map((slug) => categories.find((category) => category.slug === slug)).filter((category): category is Category => Boolean(category));
 }
 
-export const navigationCategories = selectCategories(["vehicules", "immobilier", "emploi", "services", "maison-jardin", "multimedia", "loisirs", "materiel-professionnel", "commerce-entreprise"]);
+export const navigationCategories = selectCategories(["vehicules", "immobilier", "emploi", "services", "maison-jardin", "multimedia", "informatique", "loisirs", "materiel-professionnel", "commerce-entreprise"]);
 
 export const homeCategories = selectCategories(["services", "materiel-professionnel", "commerce-entreprise", "btp-industrie", "agriculture", "vehicules"]);
 

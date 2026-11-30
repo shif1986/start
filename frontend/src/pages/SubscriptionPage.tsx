@@ -106,7 +106,7 @@ export default function SubscriptionPage() {
 
         <div className="mt-5 grid grid-cols-[1.15fr_.85fr] gap-5 max-lg:grid-cols-1 max-sm:mt-3 max-sm:gap-3">
           <section className="rounded-2xl border border-start-cream/10 bg-[#121418] p-[clamp(18px,3vw,28px)] max-sm:rounded-xl">
-            <h2 className="text-2xl font-semibold max-sm:text-xl">Ce que permet votre don de soutien</h2>
+            <h2 className="text-[30px] leading-[1.15] font-semibold tracking-[-.03em]">Ce que permet votre don de soutien</h2>
             <ul className="mt-6 grid gap-4 p-0 max-sm:mt-4 max-sm:gap-3">{features.map((feature) => <li key={feature} className="flex items-start gap-3 text-start-cream/65"><span className="mt-0.5 shrink-0 text-start-gold">✓</span><span>{feature}</span></li>)}</ul>
             <p className="mt-7 border-t border-start-cream/10 pt-5 text-xs leading-5 text-start-cream/60">Votre don de soutien mensuel ou annuel permet la soumission d’annonces. Chaque annonce reste soumise aux règles de validation et de modération de START.</p>
           </section>
@@ -127,7 +127,7 @@ export default function SubscriptionPage() {
         <div className="mx-auto max-w-5xl">
           <header className="max-w-3xl max-sm:text-center">
             <span className="text-xs font-bold tracking-[.22em] text-start-gold uppercase">Questions fréquentes</span>
-            <h2 id="subscription-faq-title" className="mt-3 text-[clamp(2rem,4vw,3.4rem)] leading-tight font-bold tracking-[-.04em]">
+            <h2 id="subscription-faq-title" className="mt-3 text-[30px] leading-[1.15] font-bold tracking-[-.03em]">
               FAQ – Dons de soutien
             </h2>
           </header>

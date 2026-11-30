@@ -122,11 +122,42 @@ recompose en une colonne sous `1024px`, puis réduit progressivement les espaces
 la taille de marque et les boutons sous `640px` et `420px`. Les contrôles restent
 centrés et le bouton principal conserve une zone tactile d'au moins 56px.
 
+Valeurs de l'interface actuellement validées :
+
+- le logo de navigation desktop mesure `205px` de large au maximum ; les liens principaux utilisent `14px` et les déclencheurs de catégories `12px` ;
+- tous les `h1` et `h2` de page et de section utilisent `30px` avec un interligne de `1.15` ;
+- à partir de `70rem`, la Hero conserve une hauteur minimale de `650px`, le logo START est limité à `360px`, le message principal est limité à `480px` et la carte France–Suisse à `600px` ;
+- entre `1024px` et `70rem`, la Hero passe en une colonne avec une marque limitée à `320px` et un texte principal limité à `420px` ; à `640px`, la marque passe à `270px`, le message à `280px` et les CTA s'empilent ; à `420px`, la marque est limitée à `245px` et le message à `250px`.
+
 La section « Parcourir les catégories » conserve son carrousel de cartes
-superposées sur desktop/tablette. Sous `860px`, la carte active laisse davantage
-de place aux cartes secondaires ; sous `640px`, la carte active occupe toute la
-largeur et les cartes secondaires passent en bandeau inférieur. Les onglets
+superposées sur desktop/tablette. Sous `860px`, la composition devient plus
+resserrée avec la carte active à `54%` et la pile positionnée à `50%` ; sous
+`640px`, la carte active conserve `54%` et les cartes secondaires occupent la
+hauteur disponible à partir de `50%`. Les onglets
 passent de six colonnes à trois et les textes restent lisibles sans débordement.
+Le titre de la carte active (`h3`) est fixé à `26px` (`line-height: 1.15`) et
+passe à `24px` sur mobile. Les libellés des cartes secondaires conservent leur
+taille compacte afin de préserver la visibilité de toute la pile.
+
+Sur les écrans d'au moins `861px`, la scène des catégories utilise une hauteur
+fluide de `290px` à `360px`. La carte active occupe `42%` de la largeur, est
+décalée de `12px` à `24px` vers la gauche et sa surface interne utilise une
+bordure de `0.6px`. La pile secondaire commence à `40%` de la scène, avec des
+cartes de `86px` à `122px` et un chevauchement réduit de `6px` à `10px` ;
+chaque bordure dorée utilise également `0.6px`.
+
+Les onglets desktop reprennent la même empreinte visuelle que la scène : leur
+conteneur fait `90.3%` de la largeur disponible, avec une première colonne de
+`46.5%` pour l'onglet actif puis cinq colonnes égales. Les libellés restent
+ainsi centrés sous leurs cartes correspondantes, y compris « Véhicules ».
+
+Entre `641px` et `860px`, la scène fait `300px` à `360px`, la carte active
+utilise `54%` de la largeur et la pile commence à `50%`, avec des cartes de
+`78px` à `100px`. Sous `640px`, la scène est limitée à `300px`, la carte active
+reste à `54%` et la pile occupe la hauteur disponible à partir de `50%`, avec
+des cartes de `30px` à `40px`. Les onglets passent à trois colonnes. Ces règles
+évitent que la première carte masque la suivante tout en conservant la
+composition en couches.
 
 Les champs `select` du formulaire d'annonce utilisent une flèche cohérente avec
 le thème START et un retrait droit confortable (`3.5rem`). La règle est adaptée
