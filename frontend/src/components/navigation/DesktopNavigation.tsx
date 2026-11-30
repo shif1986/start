@@ -26,7 +26,7 @@ function CategoryDropdown({
       <button
         type="button"
         onClick={() => navigate(`/annonces?category=${encodeURIComponent(category.slug)}`)}
-        className="border-0 bg-transparent p-0 whitespace-nowrap text-[.86rem] font-semibold text-start-cream/75 transition hover:text-start-gold group-focus-within/category:text-start-gold"
+        className="category-dropdown-trigger border-0 bg-transparent p-0 whitespace-nowrap text-[.86rem] font-semibold text-start-cream/75 transition hover:text-start-gold group-focus-within/category:text-start-gold"
       >
         {category.shortLabel ?? category.label}
       </button>

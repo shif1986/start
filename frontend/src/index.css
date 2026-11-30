@@ -485,7 +485,8 @@ button {
   }
 
   .desktop-navigation-logo .navigation-logo {
-    width: min(205px, 15.5vw);
+    width: 205px;
+    max-width: 100%;
   }
 
   .desktop-navigation-links,
@@ -567,6 +568,7 @@ button {
 
   .desktop-category-links-left { justify-content: flex-end; }
   .desktop-category-links-right { justify-content: flex-start; }
+  .category-dropdown-trigger { font-size: .86rem; }
 
   .navigation-search {
     display: flex;
