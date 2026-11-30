@@ -6,6 +6,9 @@ import AppProviders from './app/AppProviders.tsx'
 import { initializeTheme } from './lib/theme.ts'
 
 initializeTheme()
+document.documentElement.dataset.layoutProfile = import.meta.env.VITE_LAYOUT_PROFILE === 'compact-wide'
+  ? 'compact-wide'
+  : 'local'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_DATA_SOURCE?: "static" | "supabase";
   readonly VITE_REPORT_ENDPOINT?: string;
   readonly VITE_PUBLIC_SITE_URL?: string;
+  readonly VITE_LAYOUT_PROFILE?: "local" | "compact-wide";
 }
 
 interface ImportMeta {
