@@ -97,15 +97,12 @@ background:
 
 ### 3.3 Signature réseau START
 
-Le symbole de nœuds connectés exprime la connexion, la collaboration et la communauté. Le fond servi est `public/images/backgrounds/contact-network.jpg`, appliqué avec la classe partagée `discreet-network-background`. Le PNG historique n’est pas chargé par l’application. Malgré son nom de fichier historique, cet asset constitue désormais la signature générale du site et ne doit pas être considéré comme spécifique à la page Contact.
+Le fond partagé des pages repose sur une base anthracite uniforme et le motif orbital discret de « Parcourir les catégories ». La prop `categoriesMotifOverlay` de `ThemedPage` ajoute deux orbites fines et des halos très faibles dans les angles, sans remplacer la couleur de fond.
 
-- le motif reste sombre et très discret sous un voile de 72 % à 82 % en mode sombre, et de 66 % à 78 % en mode clair ;
-- les connexions sont principalement visibles sur les bords, tandis que le centre reste calme pour accueillir le contenu ;
-- lisibilité du contenu toujours prioritaire ;
-- les points lumineux dorés ne doivent jamais concurrencer un titre, un champ ou un CTA ;
-- les cartes de contenu conservent une surface opaque ou semi-opaque suffisamment contrastée ;
-- le fond peut rester fixe sur grand écran afin d’éviter son étirement sur les pages longues ; il repasse en défilement normal sous 640 px ;
-- ne pas superposer un grand `BrandPattern` vectoriel au fond bitmap ;
+- le centre reste calme pour accueillir le contenu ;
+- les lignes et halos restent nettement secondaires par rapport aux titres, champs et CTA ;
+- les pages fonctionnelles utilisent la même base sombre pour conserver une continuité visuelle ;
+- ne pas réintroduire l’ancien fond bitmap `contact-network.jpg` ni superposer un grand `BrandPattern` ;
 - ne jamais colorer tout le réseau ni en faire la décoration dominante.
 
 La classe est actuellement utilisée sur Contact, Abonnement, Vision et sur la section Catégories de l’accueil. Les autres sections de l’accueil n’emploient plus de motif décoratif en arrière-plan. Les nouvelles pages institutionnelles peuvent réutiliser la signature, mais les pages fonctionnelles denses — catalogue, tableaux de bord, authentification et formulaires métier — conservent par défaut `Dark Base`. Toute généralisation supplémentaire doit être évaluée page par page. L’image source doit être optimisée avant la mise en production sans dégrader ses dégradés sombres.
@@ -131,13 +128,13 @@ Règles responsive et valeurs de composition :
 | Écran | Carte active | Cartes secondaires | Autres règles |
 | --- | --- | --- | --- |
 | `≥ 861px` | `42%` de largeur, décalage gauche de `12px` à `24px` | scène de `290px` à `360px`, cartes de `86px` à `122px`, chevauchement de `6px` à `10px` | bordures dorées de `0.6px`, pile à `40%` |
-| `641–860px` | `54%` de largeur | scène de `300px` à `360px`, pile à `50%`, cartes de `78px` à `100px` | composition resserrée pour tablette |
-| `≤ 640px` | `54%` de largeur, scène de `300px` | pile pleine hauteur à partir de `50%`, cartes de `30px` à `40px` | onglets en trois colonnes |
+| `641–860px` | largeur disponible, scène de `280px` à `360px` | rangée horizontale défilable d'environ `112px` | composition en flux pour tablette |
+| `≤ 640px` | largeur disponible, scène de `252px` puis `236px` sous `420px` | rangée horizontale de `92px` puis `84px` | onglets horizontaux défilables |
 
-À partir de `861px`, les onglets suivent la géométrie des cartes avec une
-largeur de `90.3%` et une première colonne de `46.5%`, puis cinq colonnes
-égales. Cette grille maintient chaque libellé centré sous sa carte, notamment
-le dernier onglet « Véhicules ».
+À partir de `861px`, la galerie est centrée dans une scène de `82%` de largeur. Les onglets occupent
+cette scène avec une première colonne de `46.5%`, puis cinq colonnes égales.
+Cette grille maintient chaque libellé centré sous sa carte, notamment le
+dernier onglet « Véhicules ».
 
 La navigation desktop utilise `14px` pour les liens principaux, `12px` pour
 les catégories et un logo limité à `205px`. Les titres `h1` et `h2` de page et
@@ -158,7 +155,7 @@ Le site propose deux modes globaux. Le mode sombre historique reste le mode par 
 
 Le bouton `ThemeToggle` est placé en haut à droite de la Hero de l’accueil. Il utilise un vrai bouton, un nom accessible qui décrit l’action suivante et une zone tactile minimale de 44 px. Sur desktop et tablette, il affiche l’icône et le libellé « Clair » ou « Sombre ». Sous 640 px, seul le pictogramme reste visible afin de ne pas recouvrir le contenu ; le nom accessible est conservé.
 
-Le mode clair repose sur des fonds ivoire, des surfaces blanc cassé, du texte anthracite et les accents dorés START. Les cartes, formulaires, pages thématiques, navigation et footer suivent le mode sélectionné. Dans ce mode, la Hero utilise une surface anthracite plus claire et chaleureuse tout en conservant le contraste du logo officiel. La carte de France et son cartouche de synthèse n’ajoutent aucun fond, cadre ou ombre : ils laissent apparaître directement le fond de la Hero, y compris sur mobile. Le diagramme START Network Cycle reste une ancre sombre. Les pages utilisant `discreet-network-background` restent également des ancres sombres dans les deux modes ; leur voile est ajusté afin que le réseau reste presque imperceptible. Les motifs `BrandPattern` secondaires deviennent presque invisibles afin de ne pas concurrencer le contenu. Les cartes de catégories doivent toujours révéler leur image sous un voile ivoire progressif, jamais sous une surface claire opaque.
+Le mode clair repose sur des fonds ivoire, des surfaces blanc cassé, du texte anthracite et les accents dorés START. Les cartes, formulaires, pages thématiques, navigation et footer suivent le mode sélectionné. Dans ce mode, la Hero utilise une surface anthracite plus claire et chaleureuse tout en conservant le contraste du logo officiel. La carte de France et son cartouche de synthèse n’ajoutent aucun fond, cadre ou ombre : ils laissent apparaître directement le fond de la Hero, y compris sur mobile. Le diagramme START Network Cycle reste une ancre sombre. Le motif orbital reste très discret afin de ne pas concurrencer le contenu. Les cartes de catégories doivent toujours révéler leur image sous un voile ivoire progressif, jamais sous une surface claire opaque.
 
 Toute nouvelle surface doit fonctionner dans les deux modes et conserver au minimum un contraste AA. Ne jamais dépendre uniquement du changement de couleur pour communiquer un état. Les transitions de thème sont supprimées avec `prefers-reduced-motion`.
 
@@ -375,6 +372,14 @@ Les sous-catégories doivent être réutilisables dans la recherche, les filtres
 
 `ListingCard.tsx` décrit actuellement une carte avec image, catégorie, titre, localisation, prix, note, avis et favori. Les contrôles interactifs restent séparés : le cœur ne navigue pas et le lien d'avis ouvre l'ancre `#avis` de la fiche.
 
+La note est affichée directement dans le pied de chaque carte sous la forme
+`note/5`, avec cinq étoiles dorées (les étoiles restantes sont estompées) et le
+nombre d'avis. Une annonce sans avis conserve la même zone d'action avec
+`0/5 (0 avis)` afin que le parcours d'évaluation reste visible et cliquable.
+Les données de démonstration incluent notamment la carte « Maison & Jardin » à
+`3/5 (3 avis)` pour vérifier le rendu des cartes test. La source de vérité des
+avis réels reste `listing_reviews` et la section `#avis` de la fiche annonce.
+
 La cible ne doit cependant pas ressembler à une fiche produit. Une carte professionnelle privilégie, selon son type : catégorie, organisation ou professionnel, métier ou activité, courte description, localisation, compétences ou services, vérification et CTA. La photographie est facultative et peut être remplacée par un avatar, des initiales, un logo ou une icône.
 
 Les variantes métier doivent respecter leur propre hiérarchie :
@@ -399,17 +404,16 @@ Avant de valider un composant, se demander : « ressemble-t-il à une plateforme
 
 ## 17. Animations et révélation au scroll
 
-Les titres et paragraphes utilisent une révélation progressive lors de leur entrée dans la zone visible. L'animation soutient la lecture et le caractère premium du site sans ralentir l'accès aux informations.
+Les titres, paragraphes et textes interactifs utilisent une révélation progressive lors de leur entrée dans la zone visible. Les `div` et `span` porteurs de texte sont également inclus afin de ne laisser aucune accroche, étiquette ou compteur statique. L'animation soutient la lecture et le caractère premium du site sans ralentir l'accès aux informations.
 
 - révélation jouée une seule fois par élément ;
 - fondu accompagné d'un déplacement vertical court ;
-- durée principale de `950ms` avec `cubic-bezier(0.16, 1, 0.3, 1)` ;
-- décalage progressif de `70ms`, limité à cinq niveaux ;
-- flou initial très léger uniquement sur ordinateur ;
-- mouvement raccourci et flou supprimé sur mobile ;
+- durée principale de `620ms` avec `cubic-bezier(0.22, 1, 0.36, 1)` ;
+- décalage progressif de `75ms`, limité à sept niveaux ;
+- déplacement vertical initial de `16px`, sans flou ;
 - affichage immédiat sans transition avec `prefers-reduced-motion: reduce`.
 
-Le système est centralisé dans `Layout.tsx` avec `IntersectionObserver`. Les styles se trouvent dans `src/index.css` via `data-scroll-reveal` et `is-visible`. Ne pas recréer ce mécanisme dans chaque page.
+Le système est centralisé dans `Layout.tsx` avec un suivi léger du défilement et du redimensionnement. Les styles se trouvent dans `src/index.css` via `data-scroll-reveal` et `is-visible`. Ne pas recréer ce mécanisme dans chaque page.
 
 ## 18. Responsive des annonces et évaluations
 
@@ -420,6 +424,7 @@ La carte du catalogue, la barre de recherche, les fiches et les avis suivent les
 - mobile : carte portée à `430px`, barre en une colonne, boutons pleine largeur et marges latérales réduites ;
 - le cartouche de compteur de la carte ne doit jamais recouvrir les contrôles Leaflet ;
 - les étoiles peuvent revenir à la ligne et leur taille est réduite sous `640px` ;
+- la ligne de note des cartes reste compacte, peut passer sur deux lignes et conserve une cible cliquable vers `#avis` ;
 - les coordonnées privées et le formulaire d'avis conservent la même règle d'accès sur tous les écrans ;
 - les cartes de résultats utilisent un espacement vertical réduit progressivement sur tablette et mobile.
 

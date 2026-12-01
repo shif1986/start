@@ -115,7 +115,7 @@ export default function AuthCallbackPage() {
   }, [navigate, searchParams]);
 
   return (
-    <ThemedPage ambiance="gold" className="grid min-h-[55vh] place-items-center px-5 py-16">
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="grid min-h-[55vh] place-items-center px-5 py-16">
       <div className="w-full max-w-lg rounded-2xl border border-start-cream/10 bg-[#121418]/95 p-8 text-center shadow-[0_28px_80px_rgba(0,0,0,.28)]">
         {error ? <><h1 className="text-2xl font-semibold">Authentification non finalisée</h1><p className="mt-4 rounded-xl border border-red-300/30 bg-red-400/10 px-4 py-3 leading-7 text-start-cream" role="alert">{error}</p><Link className="mt-7 inline-flex min-h-11 items-center rounded-xl bg-start-gold px-6 font-bold text-start-ink" to={error.startsWith("Ce lien") ? "/mot-de-passe-oublie" : "/connexion"}>{error.startsWith("Ce lien") ? "Demander un nouveau lien" : "Revenir à la connexion"}</Link></> : <><h1 className="text-2xl font-semibold">Activation de votre compte…</h1><p className="mt-4 text-start-cream/60" role="status">Nous vérifions votre session et préparons votre espace.</p></>}
       </div>

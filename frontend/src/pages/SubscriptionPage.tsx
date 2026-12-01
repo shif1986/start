@@ -64,7 +64,7 @@ export default function SubscriptionPage() {
     <ThemedPage
       ambiance="dark"
       showPattern={false}
-      className="discreet-network-background"
+      categoriesMotifOverlay
     >
       <div className="px-[clamp(14px,4vw,52px)] pt-[clamp(32px,5vw,72px)] pb-[clamp(40px,5vw,72px)]">
         <div className="mx-auto max-w-5xl">

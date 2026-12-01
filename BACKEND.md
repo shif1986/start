@@ -125,12 +125,13 @@ Toutes les tables exposées ont RLS activé.
 - un membre actif peut commenter une annonce publiée et gérer uniquement ses propres commentaires ;
 - stocke ses images uniquement sous `listing-images/{userId}/{listingId}/...` lorsqu'il possède l'annonce.
 
-L'expiration d'un abonnement ne supprime ni le profil public ni les annonces déjà publiées. Ces contenus restent consultables, mais le téléphone, l'e-mail et l'adresse postale du professionnel expiré sont masqués aux particuliers dans `profile_contacts` comme dans `get_listing_detail`. Les commentaires sont disponibles aux membres actifs et peuvent être masqués par la modération. Les notes et avis structurés relèvent encore d'une tranche fonctionnelle distincte.
+L'expiration d'un abonnement ne supprime ni le profil public ni les annonces déjà publiées. Ces contenus restent consultables, mais le téléphone, l'e-mail et l'adresse postale du professionnel expiré sont masqués aux particuliers dans `profile_contacts` comme dans `get_listing_detail`. Les commentaires sont disponibles aux membres actifs et peuvent être masqués par la modération. Les avis structurés sont stockés dans `listing_reviews`, affichés sur la fiche et résumés sur les cartes (`x/5`, nombre d'avis) lorsqu'ils existent.
 
 ### Modérateur/admin
 
 - gère catégories et champs dynamiques ;
 - publie, refuse, suspend ou met en avant une annonce ;
+- consulte et modère les avis de `listing_reviews` via la fonction `moderate_review` ;
 - traite les signalements ;
 - modifie rôle et vérification d'un profil selon l'interface administrative future.
 

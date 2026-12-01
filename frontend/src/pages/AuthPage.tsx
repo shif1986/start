@@ -151,7 +151,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
 
   const fieldClassName = "rounded-xl border border-start-cream/15 bg-[#0b0d10] px-4 py-3.5 font-normal text-start-cream outline-none focus:border-start-gold";
   return (
-    <ThemedPage ambiance="gold" className="grid min-h-[680px] place-items-center p-[clamp(18px,5vw,64px)]">
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="grid min-h-[680px] place-items-center p-[clamp(18px,5vw,64px)]">
       <div className="w-full max-w-xl rounded-2xl border border-start-cream/10 bg-[#121418]/95 p-[clamp(22px,5vw,44px)] shadow-[0_28px_80px_rgba(0,0,0,.28)]">
         <nav className="mb-8 grid grid-cols-2 rounded-xl border border-start-cream/10 bg-[#0b0d10] p-1" aria-label="Accès au compte">
           <Link to={loginPath} aria-current={!isRegister ? "page" : undefined} className={`flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition ${!isRegister ? "bg-start-gold text-start-ink" : "text-start-cream/55 hover:text-start-gold"}`}>Se connecter</Link>

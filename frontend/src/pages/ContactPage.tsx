@@ -43,7 +43,7 @@ export default function ContactPage() {
   const isSending = submissionState === "sending";
 
   return (
-    <ThemedPage ambiance="network" showPattern={false} className="discreet-network-background contact-network-test px-[clamp(20px,5vw,72px)] py-[clamp(32px,5vw,72px)]">
+    <ThemedPage ambiance="dark" showPattern={false} categoriesMotifOverlay className="px-[clamp(20px,5vw,72px)] py-[clamp(32px,5vw,72px)]">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
           <span className="mx-auto block h-px w-24 bg-start-gold/70" aria-hidden="true" />
@@ -77,13 +77,13 @@ export default function ContactPage() {
           <form className="rounded-2xl border border-start-cream/10 bg-[#14171c]/90 p-[clamp(24px,4vw,44px)] shadow-[0_28px_80px_rgba(0,0,0,.28)]" onSubmit={handleSubmit}>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-semibold text-start-cream/75">Nom complet <span className="sr-only">(obligatoire)</span><input className={fieldClassName} type="text" name="name" autoComplete="name" minLength={2} maxLength={100} placeholder="Votre nom" required disabled={isSending} /></label>
+              <label className="grid gap-2 text-sm font-semibold text-start-cream/75">Nom de l’entreprise<input className={fieldClassName} type="text" name="companyName" autoComplete="organization" maxLength={160} placeholder="Votre entreprise" disabled={isSending} /></label>
               <label className="grid gap-2 text-sm font-semibold text-start-cream/75">Adresse e-mail <span className="sr-only">(obligatoire)</span><input className={fieldClassName} type="email" name="email" autoComplete="email" maxLength={160} placeholder="vous@exemple.fr" required disabled={isSending} /></label>
-              <label className="grid gap-2 text-sm font-semibold text-start-cream/75 sm:col-span-2">Téléphone <span className="font-normal text-start-cream/40">(facultatif)</span><input className={fieldClassName} type="tel" name="phone" autoComplete="tel" maxLength={30} placeholder="06 00 00 00 00" disabled={isSending} /></label>
+              <label className="grid gap-2 text-sm font-semibold text-start-cream/75 sm:col-span-2">Téléphone <span className="sr-only">(obligatoire)</span><input className={fieldClassName} type="tel" name="phone" autoComplete="tel" maxLength={30} placeholder="06 00 00 00 00" required disabled={isSending} /></label>
               <label className="grid gap-2 text-sm font-semibold text-start-cream/75 sm:col-span-2">Votre message <span className="sr-only">(obligatoire)</span><textarea className={`${fieldClassName} min-h-40 resize-y py-3.5`} name="message" rows={6} minLength={10} maxLength={3000} placeholder="Comment pouvons-nous vous aider ?" required disabled={isSending} /></label>
             </div>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-            <div className="mt-7 flex items-center justify-between gap-5 max-sm:flex-col max-sm:items-stretch">
-              <p className="max-w-sm text-xs leading-5 text-start-cream/42">Les champs obligatoires servent à répondre à votre demande sur la base de mesures précontractuelles ou de notre intérêt légitime à assurer le support. Consultez la <a href="/confidentialite" className="text-start-gold underline underline-offset-4">politique de confidentialité</a>.</p>
+            <div className="mt-7 flex justify-end max-sm:w-full">
               <button type="submit" disabled={isSending} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-start-gold px-6 font-bold text-start-ink transition hover:bg-[#d5b66f] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-start-gold disabled:cursor-wait disabled:opacity-65 max-sm:w-full">{isSending ? "Envoi en cours…" : "Envoyer le message"}{!isSending && <span aria-hidden="true">→</span>}</button>
             </div>
             {feedback && <div className={`mt-6 rounded-xl border px-4 py-3 text-sm leading-6 ${submissionState === "success" ? "border-emerald-400/25 bg-emerald-400/[.07] text-emerald-200" : "border-network-red/25 bg-network-red/[.07] text-red-200"}`} role={submissionState === "error" ? "alert" : "status"} aria-live="polite">{feedback}</div>}

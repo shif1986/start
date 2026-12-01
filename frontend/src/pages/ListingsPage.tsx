@@ -132,7 +132,7 @@ export default function ListingsPage() {
   }
 
   return (
-    <ThemedPage ambiance="dark" className="px-[clamp(8px,2vw,28px)] pt-[clamp(8px,2vw,24px)] pb-[clamp(44px,7vw,96px)]">
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="px-[clamp(8px,2vw,28px)] pt-[clamp(8px,2vw,24px)] pb-[clamp(44px,7vw,96px)]">
       <div className="relative overflow-hidden rounded-2xl border border-start-gold/25 bg-[#171a21] shadow-[0_28px_80px_rgba(0,0,0,.28)]">
         <img src="/maps/catalogue-preview.svg" alt="" width="1200" height="650" fetchPriority="high" className="pointer-events-none absolute inset-0 size-full object-cover" />
         <Suspense fallback={<div className="relative h-[clamp(520px,68vh,720px)] max-sm:h-[430px]" role="status" aria-label="Chargement de la carte interactive" />}>

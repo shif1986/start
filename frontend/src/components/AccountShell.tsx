@@ -14,7 +14,7 @@ type AccountShellProps = {
 
 export default function AccountShell({ eyebrow, title, description, navigation, action, showPreview = false, children }: AccountShellProps) {
   return (
-    <ThemedPage ambiance="network" className="p-[clamp(18px,4vw,56px)]">
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="p-[clamp(18px,4vw,56px)]">
       {showPreview && <div className="rounded-xl border border-network-blue/20 bg-network-blue/[.055] px-4 py-3 text-sm text-start-cream/65">Aperçu frontend — authentification, paiements et permissions non connectés.</div>}
       <header className="mt-10 flex max-w-4xl items-start justify-between gap-6 max-sm:flex-col">
         <div><span className="text-xs font-bold tracking-[.2em] text-start-gold uppercase">{eyebrow}</span><h1 className="mt-3 text-[clamp(1.65rem,3vw,2.8rem)] font-semibold tracking-[-.035em]">{title}</h1><p className="mt-4 max-w-2xl leading-7 text-start-cream/60">{description}</p></div>

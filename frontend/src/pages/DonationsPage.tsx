@@ -50,7 +50,7 @@ export default function DonationsPage() {
   }
 
   return (
-    <ThemedPage ambiance="dark" showPattern={false} className="!bg-[radial-gradient(circle_at_50%_0%,rgba(199,164,93,.09),transparent_30%),linear-gradient(145deg,#191914_0%,#101319_48%,#090c12_100%)] px-[clamp(16px,5vw,72px)] py-[clamp(28px,5vw,72px)]">
+    <ThemedPage ambiance="dark" showPattern={false} categoriesMotifOverlay className="px-[clamp(16px,5vw,72px)] py-[clamp(28px,5vw,72px)]">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
           <span className="mx-auto block h-px w-24 bg-start-gold/70" aria-hidden="true" />

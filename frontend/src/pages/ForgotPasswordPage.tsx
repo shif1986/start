@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <ThemedPage ambiance="gold" className="grid min-h-[620px] place-items-center p-[clamp(18px,5vw,64px)]">
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="grid min-h-[620px] place-items-center p-[clamp(18px,5vw,64px)]">
       <div className="w-full max-w-xl rounded-2xl border border-start-cream/10 bg-[#121418]/95 p-[clamp(22px,5vw,44px)] shadow-[0_28px_80px_rgba(0,0,0,.28)]">
         <span className="text-xs font-bold tracking-[.2em] text-start-gold uppercase">Accès au compte</span>
         <h1 className="mt-3 text-[clamp(1.65rem,3vw,2.8rem)] font-semibold tracking-[-.035em]">Mot de passe oublié</h1>

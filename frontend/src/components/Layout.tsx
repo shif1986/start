@@ -20,50 +20,67 @@ export default function Layout({ children }: LayoutProps) {
     const main = mainRef.current;
     if (!main) return;
 
-    let observer: IntersectionObserver | null = null;
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            observer?.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -8%", threshold: 0.08 },
-      );
-    }
     const animationFrames = new Set<number>();
+    const pendingElements = new Set<HTMLElement>();
     let revealIndex = 0;
 
+    const collectTextElements = () => {
+      const semanticSelector = "h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, label, dt, dd, small, legend, th, td, a, button";
+      const semanticElements = Array.from(main.querySelectorAll<HTMLElement>(semanticSelector));
+      const directTextElements = Array.from(main.querySelectorAll<HTMLElement>("*"))
+        .filter((element) => {
+          if (["SCRIPT", "STYLE", "SVG", "PATH", "INPUT", "TEXTAREA", "SELECT", "OPTION"].includes(element.tagName)) return false;
+          if (element.closest(semanticSelector)) return false;
+          if (element.getAttribute("aria-hidden") === "true") return false;
+          return Array.from(element.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && Boolean(node.textContent?.trim()));
+        });
+      return [...new Set([...semanticElements, ...directTextElements])];
+    };
+
     const registerNewElements = () => {
-      const elements = Array.from(
-        main.querySelectorAll<HTMLElement>("h1, h2, h3, p"),
-      ).filter((element) => !element.closest("[data-no-scroll-reveal]") && !element.hasAttribute("data-scroll-reveal"));
+      const elements = collectTextElements().filter((element) => !element.closest("[data-no-scroll-reveal]") && !element.hasAttribute("data-scroll-reveal"));
 
       elements.forEach((element, index) => {
         element.dataset.scrollReveal = "";
-        element.style.setProperty("--reveal-delay", `${((revealIndex + index) % 5) * 70}ms`);
-        if (!observer) element.classList.add("is-visible");
+        element.style.setProperty("--reveal-delay", `${((revealIndex + index) % 7) * 75}ms`);
+        pendingElements.add(element);
       });
       revealIndex += elements.length;
-
-      if (!observer || elements.length === 0) return;
+      main.dataset.scrollRevealReady = "true";
       const animationFrame = window.requestAnimationFrame(() => {
         animationFrames.delete(animationFrame);
-        elements.forEach((element) => observer.observe(element));
+        revealVisibleElements();
       });
       animationFrames.add(animationFrame);
+    };
+
+    const revealVisibleElements = () => {
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      pendingElements.forEach((element) => {
+        if (!element.isConnected) {
+          pendingElements.delete(element);
+          return;
+        }
+        const rect = element.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= viewportHeight * 0.94) return;
+        element.classList.add("is-visible");
+        pendingElements.delete(element);
+      });
     };
 
     registerNewElements();
     const mutationObserver = new MutationObserver(registerNewElements);
     mutationObserver.observe(main, { childList: true, subtree: true });
+    window.addEventListener("scroll", revealVisibleElements, { passive: true });
+    window.addEventListener("resize", revealVisibleElements);
 
     return () => {
       animationFrames.forEach((animationFrame) => window.cancelAnimationFrame(animationFrame));
+      pendingElements.clear();
+      delete main.dataset.scrollRevealReady;
       mutationObserver.disconnect();
-      observer?.disconnect();
+      window.removeEventListener("scroll", revealVisibleElements);
+      window.removeEventListener("resize", revealVisibleElements);
     };
   }, [pathname]);
 
@@ -78,52 +95,34 @@ export default function Layout({ children }: LayoutProps) {
         {children}
       </main>
 
-      <footer className="relative mt-8 overflow-hidden rounded-3xl border border-start-cream/15 bg-start-cream/[.09] p-5 shadow-[0_20px_55px_rgba(0,0,0,.16)] backdrop-blur-xl max-sm:p-4">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-9 max-md:grid-cols-1 max-md:justify-items-center max-md:gap-5 max-md:text-center">
-          <nav
-            className="flex flex-wrap items-center gap-x-6 gap-y-3 text-start-cream/70 max-md:justify-center"
-            aria-label="Ressources du pied de page"
-          >
-            <NavLink to="/contact">Contact</NavLink>
-            <NavLink to="/categories">Catégories</NavLink>
-            <NavLink to="/don">Faire un don</NavLink>
-            <NavLink to="/contact">Support</NavLink>
-            <NavLink to="/signaler-un-contenu">Signaler un contenu</NavLink>
-          </nav>
-
-          <div className="flex min-h-20 min-w-32 items-center justify-center self-center max-md:order-first">
+      <footer className="relative mt-8 overflow-hidden rounded-3xl border border-start-cream/15 bg-start-cream/[.09] p-[clamp(14px,1.8vw,22px)] shadow-[0_20px_55px_rgba(0,0,0,.16)] backdrop-blur-xl">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <div className="flex items-center justify-center">
             <img
               src="/logo-start-couleur-616.png"
               alt="START Réseau Chrétien"
               width="616"
               height="314"
               loading="lazy"
-              className="h-auto w-44 max-sm:w-40"
+              className="h-auto w-40 max-sm:w-36"
             />
           </div>
-
-          <div className="flex flex-col gap-3 text-start-cream/70 max-md:w-full max-md:max-w-sm">
-            <h4>Newsletter</h4>
-            <div className="flex overflow-hidden rounded-xl border border-start-cream/15 bg-start-cream/5">
-              <input
-                className="min-w-0 flex-1 bg-transparent px-3 py-2 outline-none placeholder:text-start-cream/40"
-                type="email"
-                placeholder="Votre email"
-              />
-              <button
-                className="bg-start-gold px-3 font-bold text-start-ink"
-                type="button"
-              >
-                OK
-              </button>
-            </div>
-          </div>
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium tracking-[.01em] text-start-cream/70"
+            aria-label="Ressources du pied de page"
+          >
+            <NavLink to="/contact" className="transition hover:text-start-gold">Contact</NavLink>
+            <NavLink to="/categories" className="transition hover:text-start-gold">Catégories</NavLink>
+            <NavLink to="/don" className="transition hover:text-start-gold">Faire un don</NavLink>
+            <NavLink to="/contact" className="transition hover:text-start-gold">Support</NavLink>
+            <NavLink to="/signaler-un-contenu" className="transition hover:text-start-gold">Signaler un contenu</NavLink>
+          </nav>
         </div>
 
-        <div className="mt-5 flex items-start justify-between gap-6 border-t border-start-cream/10 pt-4 text-xs text-start-cream/55 max-lg:flex-col max-lg:items-center max-lg:text-center">
-          <span>© 2026 START Réseau Chrétien</span>
+        <div className="mt-3 flex items-center justify-between gap-4 border-t border-start-cream/10 pt-3 text-[.68rem] text-start-cream/55 max-md:flex-col max-md:text-center">
+          <span>© 2027 START Réseau Chrétien</span>
           <nav
-            className="flex flex-wrap justify-end gap-x-5 gap-y-2 max-lg:justify-center"
+            className="flex flex-wrap justify-center gap-x-4 gap-y-2"
             aria-label="Informations juridiques du pied de page"
           >
             <NavLink

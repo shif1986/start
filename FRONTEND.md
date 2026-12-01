@@ -99,11 +99,9 @@ Les accents réseau sont utilisés régulièrement sur de petits éléments fonc
 
 ### Signature de fond officielle
 
-La signature principale du site est le réseau sombre aux connexions dorées servi depuis `public/images/backgrounds/contact-network.jpg`. La classe globale `discreet-network-background` applique cet asset optimisé avec un voile très dense : le motif doit être ressenti comme une texture et non lu comme une illustration. Le centre reste visuellement calme, les connexions apparaissent surtout sur les bords et les contenus reposent sur des surfaces suffisamment contrastées.
+Les pages utilisent un fond anthracite uniforme (`#0b0d10`) et le dernier motif orbital discret de la section « Parcourir les catégories » : deux orbites fines dans les angles, accompagnées de halos très légers. La prop `categoriesMotifOverlay` de `ThemedPage` ajoute uniquement cette superposition et ne remplace jamais la couleur de fond de la page. Le centre reste calme pour accueillir les formulaires, cartes et contenus.
 
-Le voile varie de 72 % à 82 % en mode sombre et de 66 % à 78 % en mode clair. Le fond reste fixe sur les grands écrans pour les pages longues et repasse en défilement normal sous `640px`. Ne pas ajouter simultanément un grand motif `BrandPattern` sur une page utilisant cette signature.
-
-Cette signature est actuellement active sur Contact, Abonnement, Vision et sur la section Catégories de l’accueil. Les autres sections de l’accueil n’utilisent plus d’ancien motif décoratif. Elle devient le principe recommandé pour les futures pages institutionnelles. Les pages fonctionnelles denses conservent leur fond anthracite simple, sauf validation visuelle spécifique. L’asset bitmap devra être optimisé avant la production.
+Ce motif est actuellement partagé par Contact, Abonnement, Vision, les annonces, les profils et les espaces de compte. Ne pas ajouter simultanément un ancien motif bitmap ou un grand `BrandPattern` à ces pages.
 
 Les titres des pages éditoriales Contact, Vision, Abonnement et Dons sont directement posés sur leur fond de page. Leur en-tête ne doit pas prendre la forme d’une carte : aucun arrière-plan autonome, aucune bordure, aucun arrondi et aucune ombre. Leur hiérarchie commune repose sur la ligne dorée, les trois points réseau, le surtitre, le titre et le texte d’introduction.
 
@@ -130,11 +128,11 @@ Valeurs de l'interface actuellement validées :
 - entre `1024px` et `70rem`, la Hero passe en une colonne avec une marque limitée à `320px` et un texte principal limité à `420px` ; à `640px`, la marque passe à `270px`, le message à `280px` et les CTA s'empilent ; à `420px`, la marque est limitée à `245px` et le message à `250px`.
 
 La section « Parcourir les catégories » conserve son carrousel de cartes
-superposées sur desktop/tablette. Sous `860px`, la composition devient plus
-resserrée avec la carte active à `54%` et la pile positionnée à `50%` ; sous
-`640px`, la carte active conserve `54%` et les cartes secondaires occupent la
-hauteur disponible à partir de `50%`. Les onglets
-passent de six colonnes à trois et les textes restent lisibles sans débordement.
+superposées sur desktop. Sous `860px`, elle adopte une composition en flux :
+la carte active occupe la largeur disponible, puis les cartes secondaires sont
+présentées dans une rangée horizontale défilable. Sous `640px`, la hauteur et
+la typographie sont réduites pour garder une lecture confortable. Les onglets
+deviennent eux aussi une rangée horizontale défilable.
 Le titre de la carte active (`h3`) est fixé à `26px` (`line-height: 1.15`) et
 passe à `24px` sur mobile. Les libellés des cartes secondaires conservent leur
 taille compacte afin de préserver la visibilité de toute la pile.
@@ -146,18 +144,16 @@ bordure de `0.6px`. La pile secondaire commence à `40%` de la scène, avec des
 cartes de `86px` à `122px` et un chevauchement réduit de `6px` à `10px` ;
 chaque bordure dorée utilise également `0.6px`.
 
-Les onglets desktop reprennent la même empreinte visuelle que la scène : leur
-conteneur fait `90.3%` de la largeur disponible, avec une première colonne de
-`46.5%` pour l'onglet actif puis cinq colonnes égales. Les libellés restent
-ainsi centrés sous leurs cartes correspondantes, y compris « Véhicules ».
+La scène desktop de la galerie est centrée dans `82%` de la largeur disponible.
+Les onglets occupent toute cette scène, avec une première colonne de `46.5%`
+pour l'onglet actif puis cinq colonnes égales. Les libellés restent ainsi
+centrés sous leurs cartes correspondantes, y compris « Véhicules ».
 
-Entre `641px` et `860px`, la scène fait `300px` à `360px`, la carte active
-utilise `54%` de la largeur et la pile commence à `50%`, avec des cartes de
-`78px` à `100px`. Sous `640px`, la scène est limitée à `300px`, la carte active
-reste à `54%` et la pile occupe la hauteur disponible à partir de `50%`, avec
-des cartes de `30px` à `40px`. Les onglets passent à trois colonnes. Ces règles
-évitent que la première carte masque la suivante tout en conservant la
-composition en couches.
+Entre `641px` et `860px`, la scène conserve une carte active de `280px` à
+`360px` de hauteur et une rangée secondaire d'environ `112px`. Sous `640px`,
+la carte active descend à environ `252px` puis `236px` sous `420px`, tandis
+que les aperçus passent à `92px` puis `84px` de hauteur. Cette organisation
+évite les chevauchements et laisse les images visibles.
 
 Les champs `select` du formulaire d'annonce utilisent une flèche cohérente avec
 le thème START et un retrait droit confortable (`3.5rem`). La règle est adaptée
@@ -409,16 +405,14 @@ Une tranche front-end est terminée uniquement quand :
 
 ## 14. Système d'animation actuel
 
-La révélation des titres et paragraphes au scroll est gérée globalement dans `src/components/Layout.tsx`. Le layout sélectionne les éléments `h1`, `h2`, `h3` et `p`, puis un `IntersectionObserver` ajoute `is-visible` lors de leur entrée dans le viewport.
+La révélation progressive des textes au scroll est gérée globalement dans `src/components/Layout.tsx`. Le layout sélectionne les titres, paragraphes, listes, libellés, liens, boutons et éléments de légende, puis détecte aussi les `div` et `span` qui portent directement un texte. Un suivi léger du défilement ajoute `is-visible` lors de leur entrée dans le viewport.
 
 ```text
-durée principale       950ms
-délai progressif       70ms, limité à cinq niveaux
-déplacement desktop    22px
-déplacement mobile     14px
-durée mobile           720ms
-seuil d'observation    8%
-marge basse            -8%
+durée principale       620ms
+délai progressif       75ms, limité à sept niveaux
+déplacement initial    16px
+seuil d'observation    1%
+marge basse            -2%
 ```
 
 Les styles sont centralisés dans `src/index.css`. Sur mobile, le flou est supprimé et le déplacement est raccourci. Avec `prefers-reduced-motion: reduce`, les contenus sont immédiatement visibles sans animation.
@@ -426,9 +420,10 @@ Les styles sont centralisés dans `src/index.css`. Sur mobile, le flou est suppr
 Règles opérationnelles :
 
 - ne pas dupliquer l'observateur dans chaque page ;
-- ne pas appliquer ce système aux boutons, champs ou contrôles indispensables ;
+- les champs et contrôles restent lisibles et respectent `prefers-reduced-motion` ;
 - conserver une seule exécution par élément ;
-- garantir l'affichage si `IntersectionObserver` est indisponible ;
+- garantir l'affichage même lorsque les APIs d'observation ne sont pas disponibles ;
+- utiliser le suivi de défilement et du redimensionnement afin de fonctionner de manière identique dans tous les navigateurs ;
 - tester à 320 px, 390 px, 768 px et sur grand écran.
 
 ## 15. Responsive du catalogue et des fiches
@@ -439,6 +434,7 @@ Règles opérationnelles :
 - la fiche annonce empile le contenu et le profil sous `1024px` ;
 - les CTA d'inscription, de contact et d'évaluation prennent toute la largeur sur mobile ;
 - `ListingReviews.tsx` autorise le retour à la ligne des étoiles et réduit leur taille sur mobile ;
+- `ListingCard.tsx` affiche cinq étoiles, la note au format `x/5` et le nombre d'avis ; sans avis, la carte affiche `0/5 (0 avis)` tout en gardant le lien vers `#avis` ;
 - contrôler en priorité 320px, 390px, 768px, 1024px et 1440px.
 
 ## 16. Espaces de comptes et authentification

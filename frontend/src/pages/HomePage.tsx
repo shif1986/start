@@ -31,7 +31,7 @@ function SearchByLocation({
   onDepartmentSelect: (department: string) => void;
 }) {
   return (
-    <section className="home-hero relative grid min-h-[calc(100svh-150px)] grid-cols-[minmax(0,.88fr)_minmax(0,1.12fr)] items-center gap-[clamp(20px,2vw,40px)] overflow-hidden rounded-3xl bg-[#171a21] px-[clamp(20px,3.5vw,52px)] py-[clamp(32px,4.5vh,54px)] max-lg:min-h-0 max-lg:grid-cols-1 max-lg:justify-items-center max-lg:gap-10 max-lg:py-10 max-sm:gap-9 max-sm:rounded-2xl max-sm:px-4 max-sm:pt-20 max-sm:pb-10">
+    <section className="home-hero relative grid min-h-[calc(100svh-150px)] grid-cols-[minmax(0,.88fr)_minmax(0,1.12fr)] items-center gap-[clamp(20px,2vw,40px)] overflow-hidden bg-[#171a21] px-[clamp(20px,3.5vw,52px)] py-[clamp(32px,4.5vh,54px)] max-lg:min-h-0 max-lg:grid-cols-1 max-lg:justify-items-center max-lg:gap-10 max-lg:py-10 max-sm:gap-9 max-sm:px-4 max-sm:pt-20 max-sm:pb-10">
       <HeroGradientBackdrop />
       <ThemeToggle />
 

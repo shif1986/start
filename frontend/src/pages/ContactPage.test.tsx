@@ -9,8 +9,9 @@ describe("ContactPage", () => {
   it("affiche tous les champs attendus", () => {
     render(<ContactPage />);
     expect(screen.getByLabelText(/nom complet/i)).toBeRequired();
+    expect(screen.getByLabelText(/nom de l’entreprise/i)).not.toBeRequired();
     expect(screen.getByLabelText(/adresse e-mail/i)).toBeRequired();
-    expect(screen.getByLabelText(/téléphone/i)).not.toBeRequired();
+    expect(screen.getByLabelText(/téléphone/i)).toBeRequired();
     expect(screen.getByLabelText(/votre message/i)).toBeRequired();
   });
 
@@ -20,6 +21,7 @@ describe("ContactPage", () => {
     const user = userEvent.setup();
     render(<ContactPage />);
     await user.type(screen.getByLabelText(/nom complet/i), "Marie Martin");
+    await user.type(screen.getByLabelText(/nom de l’entreprise/i), "Atelier Marie");
     await user.type(screen.getByLabelText(/adresse e-mail/i), "marie@example.fr");
     await user.type(screen.getByLabelText(/téléphone/i), "0612345678");
     await user.type(screen.getByLabelText(/votre message/i), "Bonjour, je souhaite rejoindre le réseau.");

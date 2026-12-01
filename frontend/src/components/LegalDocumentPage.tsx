@@ -20,7 +20,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 
 export default function LegalDocumentPage({ eyebrow, title, children, lastUpdated = "27 septembre 2026" }: LegalDocumentPageProps) {
   return (
-    <ThemedPage ambiance="dark" showPattern={false} className="discreet-network-background px-[clamp(20px,5vw,72px)] py-[clamp(32px,5vw,72px)]">
+    <ThemedPage ambiance="dark" showPattern={false} categoriesMotifOverlay className="px-[clamp(20px,5vw,72px)] py-[clamp(32px,5vw,72px)]">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
           <span className="mx-auto block h-px w-24 bg-start-gold/70" aria-hidden="true" />

@@ -96,7 +96,7 @@ export default function ListingDetailPage() {
   }
 
   return (
-    <ThemedPage ambiance="network" className="px-[clamp(12px,5vw,72px)] py-[clamp(20px,3.5vw,52px)]">
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="px-[clamp(12px,5vw,72px)] py-[clamp(20px,3.5vw,52px)]">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link to="/annonces" className="inline-flex rounded-xl border-start-cream/20 px-4 py-2.5 font-bold text-start-cream/80 [border-style:solid] [border-width:.5px] hover:border-start-gold hover:text-start-gold">← Retour à la recherche</Link>
         <div className="flex flex-wrap items-center justify-end gap-3">

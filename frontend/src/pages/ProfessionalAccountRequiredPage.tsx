@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import BrandPattern from "../components/BrandPattern";
 import ThemedPage from "../components/ThemedPage";
 import { useAuth } from "../features/auth/context/use-auth";
 import { enableAccountType } from "../features/profiles/api/enable-account-type";
@@ -32,8 +31,7 @@ export default function ProfessionalAccountRequiredPage() {
   }
 
   return (
-    <ThemedPage ambiance="gold" className="relative isolate overflow-hidden px-[clamp(18px,6vw,80px)] py-[clamp(48px,8vw,104px)]">
-      <BrandPattern variant="chain" className="absolute -right-20 -bottom-40 -z-10 h-[560px] w-[420px] text-start-gold/[.05]" />
+    <ThemedPage ambiance="dark" categoriesMotifOverlay className="relative isolate overflow-hidden px-[clamp(18px,6vw,80px)] py-[clamp(48px,8vw,104px)]">
       <div className="mx-auto max-w-4xl">
         <span className="text-xs font-bold tracking-[.22em] text-start-gold uppercase">Publication professionnelle</span>
         <h1 className="mt-4 text-[clamp(1.65rem,3vw,2.8rem)] leading-tight font-semibold tracking-[-.035em]">La publication d’annonces est réservée aux comptes professionnels.</h1>

@@ -156,7 +156,7 @@ function NetworkBenefitsList() {
           <svg className="mx-auto size-9 text-start-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="m3 7 4 5 5-8 5 8 4-5-2 12H5z" /></svg>
           <h3 className="mt-3 text-lg font-bold tracking-[.2em] text-start-gold uppercase sm:text-xl">L’argent du Royaume</h3>
           <p className="mt-4 text-sm leading-7 text-start-cream/65 sm:text-base">Faire circuler les ressources au sein du corps du Christ, soutenir son développement et les missions, permettre aux enfants de Dieu de grandir et de prospérer, afin de porter davantage de lumière dans le monde.</p>
-          <Link to="/a-propos" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-full border border-start-gold/60 px-6 py-3 text-xs font-bold tracking-[.1em] text-start-gold uppercase transition duration-300 hover:border-start-gold hover:bg-start-gold hover:text-[#090c11] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-start-gold sm:text-sm">
+          <Link to="/a-propos" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-xl border border-start-gold/60 px-6 py-3 text-xs font-bold tracking-[.1em] text-start-gold uppercase transition duration-300 hover:border-start-gold hover:bg-start-gold hover:text-[#090c11] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-start-gold sm:text-sm">
             Découvrir notre vision
           </Link>
         </footer>
@@ -287,7 +287,7 @@ function NetworkCycleDiagram() {
           <svg className="mx-auto size-9 text-start-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="m3 7 4 5 5-8 5 8 4-5-2 12H5z" /></svg>
           <h3 className="mt-3 text-lg font-bold tracking-[.2em] text-start-gold uppercase sm:text-xl">L’argent du Royaume</h3>
           <p className="mt-4 text-sm leading-7 text-start-cream/65 sm:text-base">Faire circuler les ressources au sein du corps du Christ, soutenir son développement et les missions, permettre aux enfants de Dieu de grandir et de prospérer, afin de porter davantage de lumière dans le monde.</p>
-          <Link to="/a-propos" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-full border border-start-gold/60 px-6 py-3 text-xs font-bold tracking-[.1em] text-start-gold uppercase transition duration-300 hover:border-start-gold hover:bg-start-gold hover:text-[#090c11] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-start-gold sm:text-sm">
+          <Link to="/a-propos" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-xl border border-start-gold/60 px-6 py-3 text-xs font-bold tracking-[.1em] text-start-gold uppercase transition duration-300 hover:border-start-gold hover:bg-start-gold hover:text-[#090c11] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-start-gold sm:text-sm">
             Découvrir notre vision
           </Link>
         </footer>

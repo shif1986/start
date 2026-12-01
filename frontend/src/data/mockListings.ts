@@ -52,7 +52,7 @@ export const mockListings: Listing[] = [
   {
     id: "3",
     title: "Service de maintenance de maison pour familles chrétiennes",
-    category: "Bricolage",
+    category: "Maison & Jardin",
     categorySlug: "maison-jardin",
     image: "/images/categories/materiel-professionnel.webp",
     department: "Gironde",
@@ -61,8 +61,8 @@ export const mockListings: Listing[] = [
     price: 80,
     description:
       "Petits travaux, dépannage et entretien ménager pour les familles et les lieux de rencontre.",
-    rating: 4.7,
-    reviewCount: 9,
+    rating: 3,
+    reviewCount: 3,
     professional: {
       name: "Maison de Grâce",
       role: "Entreprise de maintenance",
