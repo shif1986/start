@@ -22,7 +22,7 @@ export default function CookiePolicyPage() {
       </LegalSection>
 
       <LegalSection title="Prestataires tiers">
-        <p>L’hébergement est assuré par Netlify. Supabase gère l’authentification. Google intervient seulement si la connexion Google est choisie. Stripe intervient seulement à l’ouverture de son interface de paiement ou de gestion. La carte charge des ressources techniques OpenStreetMap et peut transmettre à ce service l’adresse IP et les informations techniques nécessaires à leur livraison.</p>
+        <p>L’hébergement est assuré par Vercel. Supabase gère l’authentification. Google intervient seulement si la connexion Google est choisie. Stripe intervient seulement à l’ouverture de son interface de paiement ou de gestion. La carte charge des ressources techniques OpenStreetMap et peut transmettre à ce service l’adresse IP et les informations techniques nécessaires à leur livraison.</p>
       </LegalSection>
 
       <LegalSection title="En savoir plus">

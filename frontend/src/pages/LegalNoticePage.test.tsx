@@ -15,7 +15,7 @@ describe("LegalNoticePage", () => {
     expect(screen.getByText("W842013429")).toBeInTheDocument();
     expect(screen.getByText(/103 rue du Creuset/i)).toBeInTheDocument();
     expect(screen.getByText(/Directeur de la publication : Shifnas SALEEM/i)).toBeInTheDocument();
-    expect(screen.getByText((_, element) => element?.tagName === "P" && element.textContent?.includes("Netlify, Inc.") === true)).toBeInTheDocument();
+    expect(screen.getByText((_, element) => element?.tagName === "P" && element.textContent?.includes("Vercel Inc.") === true)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Formulaire de contact" })).toHaveAttribute("href", "/contact");
   });
 });

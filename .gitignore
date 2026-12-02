@@ -10,3 +10,4 @@ supabase/.temp/
 docs/lighthouse-*.html
 frontend/.lighthouseci/
 frontend/lighthouse-reports/
+.vercel
